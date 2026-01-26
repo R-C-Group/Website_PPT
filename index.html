@@ -3,6 +3,40 @@
 <html lang="zh-CN">
 
 <head>
+    <style>
+        /* Simple loading spinner */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #020617;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        #loader div {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #3b82f6;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Center slides */
+        .slide-content.active {
+            display: flex !important;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
     <script class="injected-ffc2e83d85">
@@ -1817,6 +1851,9 @@
 </head>
 
 <body class="blueprint-bg h-screen flex flex-col overflow-hidden">
+    <div id="loader">
+        <div></div>
+    </div>
 
     <!-- 顶部导航栏 -->
     <header
@@ -1864,9 +1901,8 @@
                         <span>4. 重塑规划引擎</span>
                     </button>
                     <button onclick="goToSlide(5)"
-                        class="nav-btn w-full flex items-center gap-3 p-4 rounded-xl text-sm font-medium hover:bg-white/5 active">
-                        <span
-                            class="material-symbols-outlined text-cyan-400 js-replaced-missing-icon">radio_button_unchecked</span>
+                        class="nav-btn w-full flex items-center gap-3 p-4 rounded-xl text-sm font-medium hover:bg-white/5">
+                        <span class="material-symbols-outlined text-cyan-400">radio_button_unchecked</span>
                         <span>5. 算法闭环优化</span>
                     </button>
                 </nav>
@@ -1884,7 +1920,7 @@
         </aside>
 
         <!-- 主内容区 -->
-        <main class="flex-1 p-16 overflow-y-auto no-scrollbar relative">
+        <main class="flex-1 p-16 overflow-y-auto no-scrollbar relative flex flex-col items-center">
 
             <!-- Slide 0: 综述 -->
             <div class="slide-content" id="slide-0">
@@ -2117,11 +2153,11 @@
     <footer
         class="h-10 bg-slate-950 border-t border-blue-900/30 flex items-center justify-between px-8 text-[10px] text-slate-500 font-bold uppercase tracking-widest">
         <div>© 2026 机器人感知导航团队 / Robotics Perception & Navigation</div>
-        <div class="flex gap-6">
+        <!-- <div class="flex gap-6">
             <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                 系统稳定在线</span>
             <span>文档版本: V3.0.4 - STABLE</span>
-        </div>
+        </div> -->
     </footer>
 
     <script>
@@ -2161,9 +2197,25 @@
                 goToSlide((currentSlide - 1 + slides.length) % slides.length);
             }
         });
+
+        // Initialize at slide 0
+        goToSlide(0);
     </script>
 
 
+    <script>
+        // Lazy-load all images
+        document.querySelectorAll('img').forEach(img => img.setAttribute('loading', 'lazy'));
+        // Hide loader when page is ready
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            if (loader) {
+                loader.style.opacity = '0';
+                loader.style.transition = 'opacity 0.5s ease-out';
+                setTimeout(() => loader.remove(), 500);
+            }
+        });
+    </script>
 </body>
 
 </html>
