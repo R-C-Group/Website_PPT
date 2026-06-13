@@ -125,10 +125,22 @@
         /* 仅业务区域页配图 */
         #slide-zones .zones-img {
             width: 100%;
+            max-height: 7.5rem;
             border-radius: 0.75rem;
             border: 1px solid rgba(59, 130, 246, 0.2);
-            object-fit: cover;
-            aspect-ratio: 16/9;
+            object-fit: contain;
+            background: rgba(15, 23, 42, 0.35);
+        }
+
+        #slide-zones .zones-img-wrap {
+            max-width: 11rem;
+            margin-left: auto;
+        }
+
+        @media (min-width: 768px) {
+            #slide-zones .zones-img-wrap {
+                max-width: 100%;
+            }
         }
 
         .case-scene-img {
@@ -144,11 +156,15 @@
             width: 100%;
             object-fit: contain;
             aspect-ratio: unset;
-            min-height: 16rem;
-            max-height: 20rem;
+            min-height: unset;
+            max-height: 13rem;
             border-radius: 0.85rem;
             border: 1px solid rgba(245, 158, 11, 0.25);
             background: rgba(15, 23, 42, 0.4);
+        }
+
+        #slide-gaogui .gaogui-right-col {
+            min-width: 0;
         }
 
         .scene-img {
@@ -445,16 +461,16 @@
                     <span class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center material-symbols-outlined text-emerald-400">layers</span>
                     业务区域 + 目标式 VLN
                 </h2>
-                <p class="text-base text-slate-400 mb-5 leading-relaxed">并非完全抛弃预设点位——<strong class="text-slate-200">地图点位负责"到区域"，VLN 负责"到目标"</strong>。新能力分为两层：</p>
+                <p class="text-base text-slate-400 mb-4 leading-relaxed">并非完全抛弃预设点位——<strong class="text-slate-200">地图点位负责"到区域"，VLN 负责"到目标"</strong>。新能力分为两层：</p>
 
-                <div class="space-y-4 flex-1">
-                    <div class="glass-card rounded-2xl p-4 border-l-4 border-blue-500">
-                        <div class="grid md:grid-cols-2 gap-4 items-center">
-                            <div>
-                                <span class="tag bg-blue-500/15 text-blue-300 border border-blue-500/30 mb-3 inline-flex">识别区域</span>
-                                <p class="text-lg font-bold mb-2">场景语义区分（可保留区域预设）</p>
-                                <p class="text-sm text-slate-400 mb-3">对预建地图进行业务区域标注与语义分区，支撑跨区域导航：</p>
-                                <div class="flex flex-wrap gap-2">
+                <div class="space-y-3 flex-1 min-h-0">
+                    <div class="glass-card rounded-2xl p-3 border-l-4 border-blue-500">
+                        <div class="grid md:grid-cols-[1fr_minmax(0,10rem)] gap-3 items-center">
+                            <div class="min-w-0">
+                                <span class="tag bg-blue-500/15 text-blue-300 border border-blue-500/30 mb-2 inline-flex">识别区域</span>
+                                <p class="text-base font-bold mb-1">场景语义区分（可保留区域预设）</p>
+                                <p class="text-sm text-slate-400 mb-2">对预建地图进行业务区域标注与语义分区，支撑跨区域导航：</p>
+                                <div class="flex flex-wrap gap-1.5">
                                     <span class="tag bg-slate-800 text-slate-200 border border-slate-700">高柜区</span>
                                     <span class="tag bg-slate-800 text-slate-200 border border-slate-700">低柜区</span>
                                     <span class="tag bg-slate-800 text-slate-200 border border-slate-700">自助区</span>
@@ -462,29 +478,33 @@
                                     <span class="tag bg-slate-800 text-slate-200 border border-slate-700">休息等待区</span>
                                 </div>
                             </div>
-                            <img src="./scene-zone-semantic.png" alt="业务区域语义分区示意" class="zones-img">
+                            <div class="zones-img-wrap shrink-0">
+                                <img src="./scene-zone-semantic.png" alt="业务区域语义分区示意" class="zones-img">
+                            </div>
                         </div>
                     </div>
 
-                    <div class="flex justify-center py-1">
-                        <span class="material-symbols-outlined text-slate-500">arrow_downward</span>
+                    <div class="flex justify-center py-0.5">
+                        <span class="material-symbols-outlined text-slate-500 text-sm">arrow_downward</span>
                         <span class="text-xs text-slate-500 mx-2 self-center">进入区域后</span>
-                        <span class="material-symbols-outlined text-slate-500">arrow_downward</span>
+                        <span class="material-symbols-outlined text-slate-500 text-sm">arrow_downward</span>
                     </div>
 
-                    <div class="glass-card rounded-2xl p-4 border-l-4 border-cyan-500 border border-cyan-500/20">
-                        <div class="grid md:grid-cols-2 gap-4 items-center">
-                            <img src="./scene-inzone-vln.png" alt="区域内目标式VLN示意" class="zones-img order-2 md:order-1">
-                            <div class="order-1 md:order-2">
-                                <span class="tag bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 mb-3 inline-flex">区域内理解</span>
-                                <p class="text-lg font-bold mb-2">目标式 VLN（Phase 1 验证重点）</p>
-                                <p class="text-sm text-slate-400 mb-3">进入区域后，结合语言指令与视觉感知，动态理解并到达精确子目标：</p>
-                                <div class="grid grid-cols-1 gap-2">
-                                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                    <div class="glass-card rounded-2xl p-3 border-l-4 border-cyan-500 border border-cyan-500/20">
+                        <div class="grid md:grid-cols-[minmax(0,10rem)_1fr] gap-3 items-center">
+                            <div class="zones-img-wrap shrink-0 order-2 md:order-1">
+                                <img src="./scene-inzone-vln.png" alt="区域内目标式VLN示意" class="zones-img">
+                            </div>
+                            <div class="min-w-0 order-1 md:order-2">
+                                <span class="tag bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 mb-2 inline-flex">区域内理解</span>
+                                <p class="text-base font-bold mb-1">目标式 VLN（Phase 1 验证重点）</p>
+                                <p class="text-sm text-slate-400 mb-2">进入区域后，结合语言指令与视觉感知，动态理解并到达精确子目标：</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
                                         <p class="text-sm text-cyan-300 font-mono mb-0.5">"去高柜 1 号位"</p>
                                         <p class="text-xs text-slate-400">工位级语义目标定位</p>
                                     </div>
-                                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                                    <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
                                         <p class="text-sm text-cyan-300 font-mono mb-0.5">"去蓝衣服客户旁边"</p>
                                         <p class="text-xs text-slate-400">开放域指代性目标导航</p>
                                     </div>
@@ -502,14 +522,14 @@
                     典型案例：高柜区 6 工位
                 </h2>
 
-                <div class="grid md:grid-cols-5 gap-5 flex-1 items-stretch">
-                    <div class="md:col-span-3 flex flex-col justify-center">
+                <div class="grid md:grid-cols-5 gap-4 flex-1 items-stretch min-h-0">
+                    <div class="md:col-span-2 flex flex-col justify-center min-w-0 px-1">
                         <img src="./scene-gaogui-6-vln.png" alt="高柜区6工位VLN导航示意" class="gaogui-scene-img">
-                        <p class="text-sm text-slate-500 mt-2 text-center">高柜区 6 工位 · VLN 目标定位示意（6 号窗口）</p>
+                        <p class="text-xs text-slate-500 mt-2 text-center">高柜区 6 工位 · VLN 目标定位示意（6 号窗口）</p>
                     </div>
 
-                    <div class="md:col-span-2 flex flex-col justify-between gap-4">
-                        <div class="grid grid-cols-2 gap-4">
+                    <div class="md:col-span-3 flex flex-col justify-between gap-3 gaogui-right-col min-w-0">
+                        <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <p class="text-sm text-red-400 font-bold mb-2">Before · 现状</p>
                                 <div class="zone-box">
@@ -533,27 +553,27 @@
                             </div>
                         </div>
 
-                        <div class="glass-card rounded-2xl p-5 flex-1">
-                            <p class="text-base font-bold text-amber-300 mb-4 flex items-center gap-2">
-                                <span class="material-symbols-outlined">record_voice_over</span>
+                        <div class="glass-card rounded-2xl p-4 flex-1 min-w-0">
+                            <p class="text-sm font-bold text-amber-300 mb-3 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">record_voice_over</span>
                                 语音指令："请到高柜 6 号窗口"
                             </p>
-                            <div class="space-y-3">
-                                <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/60">
+                            <div class="space-y-2">
+                                <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-900/60">
                                     <div class="step-badge bg-blue-500/20 text-blue-300">1</div>
-                                    <p class="text-base text-slate-300"><strong class="text-slate-100">规划运控</strong> → 导航至高柜<strong class="text-blue-300">区域入口</strong>（业务区域预设点）</p>
+                                    <p class="text-sm text-slate-300 leading-snug"><strong class="text-slate-100">规划运控</strong> → 导航至高柜<strong class="text-blue-300">区域入口</strong></p>
                                 </div>
-                                <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/60">
+                                <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-900/60">
                                     <div class="step-badge bg-cyan-500/20 text-cyan-300">2</div>
-                                    <p class="text-base text-slate-300"><strong class="text-slate-100">空间感知</strong> → 识别区域内 1、2、3、4、5、6 六个工位窗口的空间位置</p>
+                                    <p class="text-sm text-slate-300 leading-snug"><strong class="text-slate-100">空间感知</strong> → 识别 1～6 号工位窗口位置</p>
                                 </div>
-                                <div class="flex items-center gap-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+                                <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 min-w-0">
                                     <div class="step-badge bg-emerald-500/20 text-emerald-300">3</div>
-                                    <div class="flex-1">
-                                        <p class="text-base text-slate-300"><strong class="text-slate-100">目标式 VLN</strong> → 理解"6 号窗口"语义，导航至 <strong class="text-emerald-300">6 号工位前</strong></p>
-                                        <div class="flex gap-2 mt-2">
-                                            <div class="counter-slot dim text-xs">1</div><div class="counter-slot dim text-xs">2</div><div class="counter-slot dim text-xs">3</div>
-                                            <div class="counter-slot dim text-xs">4</div><div class="counter-slot dim text-xs">5</div><div class="counter-slot vln-pick">6</div>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="text-sm text-slate-300 leading-snug"><strong class="text-slate-100">目标式 VLN</strong> → 导航至 <strong class="text-emerald-300">6 号工位前</strong></p>
+                                        <div class="flex gap-1.5 mt-2 flex-wrap">
+                                            <div class="counter-slot dim text-xs w-8 h-8">1</div><div class="counter-slot dim text-xs w-8 h-8">2</div><div class="counter-slot dim text-xs w-8 h-8">3</div>
+                                            <div class="counter-slot dim text-xs w-8 h-8">4</div><div class="counter-slot dim text-xs w-8 h-8">5</div><div class="counter-slot vln-pick w-8 h-8">6</div>
                                         </div>
                                     </div>
                                 </div>
