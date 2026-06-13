@@ -168,6 +168,17 @@
             min-width: 0;
         }
 
+        /* 仅高阶感知驱动页：工位占用示意 */
+        #slide-evolution .evolution-scene-img {
+            width: 100%;
+            max-width: 22rem;
+            max-height: min(14rem, 22vh);
+            border-radius: 0.85rem;
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            object-fit: contain;
+            background: rgba(15, 23, 42, 0.4);
+        }
+
         .scene-img {
             border-radius: 0.85rem;
             border: 1px solid rgba(59, 130, 246, 0.2);
@@ -568,8 +579,8 @@
                 </div>
             </div>
 
-            <!-- 6 感知驱动目标式 VLN（不变） -->
-            <div class="slide-content" data-title="高阶感知驱动目标式 VLN">
+            <!-- 6 感知驱动目标式 VLN -->
+            <div class="slide-content" data-title="高阶感知驱动目标式 VLN" id="slide-evolution">
                 <h2 class="text-3xl font-bold mb-4 flex items-center gap-3">
                     <span class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center material-symbols-outlined text-blue-400">auto_awesome</span>
                     后续演进：高阶感知驱动的目标式 VLN
@@ -585,9 +596,9 @@
                             <p><strong class="text-slate-200">Step 3：</strong>空间感知发现 1～5 号窗口均有客户排队 → <strong class="text-emerald-400">自主决策前往 6 号空闲窗口</strong></p>
                             <p class="text-sm text-cyan-300 italic mt-2">"带客户去空闲的高柜窗口" — 属于此阶段能力</p>
                         </div>
-                        <div class="flex gap-2 shrink-0">
-                            <div class="counter-slot occupied">1</div><div class="counter-slot occupied">2</div><div class="counter-slot occupied">3</div>
-                            <div class="counter-slot occupied">4</div><div class="counter-slot occupied">5</div><div class="counter-slot vln-pick">6</div>
+                        <div class="shrink-0 flex flex-col items-center gap-1.5">
+                            <img src="./scene-gaogui-vlm-free6.png" alt="高柜区 1～5 号窗口排队、6 号窗口空闲示意" class="evolution-scene-img">
+                            <p class="text-[10px] text-slate-500 text-center leading-snug">1～5 号有人排队 · 6 号空闲 → VLM 自主选 6 号</p>
                         </div>
                     </div>
                 </div>
