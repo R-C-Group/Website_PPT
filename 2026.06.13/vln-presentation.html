@@ -14,7 +14,7 @@
         :root {
             --brand-blue: #3b82f6;
             --surface-dark: rgba(15, 23, 42, 0.85);
-            --slide-min-h: calc(100vh - 7.5rem);
+            --slide-canvas-w: 62rem;
         }
 
         body {
@@ -41,19 +41,29 @@
 
         .slide-content {
             display: none;
-            width: 100%;
-            max-width: 62rem;
-            min-height: var(--slide-min-h);
+            width: var(--slide-canvas-w);
+            flex-shrink: 0;
             flex-direction: column;
             justify-content: center;
-            animation: slideIn 0.45s ease-out forwards;
+            transform-origin: center center;
+            animation: slideIn 0.35s ease-out forwards;
         }
 
         .slide-content.active { display: flex; }
 
+        #slide-viewport {
+            flex: 1;
+            min-height: 0;
+            min-width: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         @keyframes slideIn {
-            from { opacity: 0; transform: translateX(24px); }
-            to { opacity: 1; transform: translateX(0); }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         .nav-btn { transition: all 0.25s; text-align: left; }
@@ -114,7 +124,7 @@
         }
 
         .branch-map-compact {
-            max-height: 16rem;
+            max-height: min(16rem, 24vh);
             width: 100%;
             max-width: 100%;
             margin: 0 auto;
@@ -125,7 +135,7 @@
         /* 仅业务区域页配图 */
         #slide-zones .zones-img {
             width: 100%;
-            max-height: 11rem;
+            max-height: min(11rem, 18vh);
             border-radius: 0.75rem;
             border: 1px solid rgba(59, 130, 246, 0.2);
             object-fit: contain;
@@ -157,7 +167,7 @@
             object-fit: contain;
             aspect-ratio: unset;
             min-height: unset;
-            max-height: 13rem;
+            max-height: min(13rem, 22vh);
             border-radius: 0.85rem;
             border: 1px solid rgba(245, 158, 11, 0.25);
             background: rgba(15, 23, 42, 0.4);
@@ -192,8 +202,13 @@
 
         @media print {
             aside, header, .no-print { display: none !important; }
-            main { width: 100% !important; padding: 1rem !important; overflow: visible !important; }
-            .slide-content { display: flex !important; page-break-after: always; max-width: 100%; min-height: auto; }
+            main, #slide-viewport { width: 100% !important; padding: 1rem !important; overflow: visible !important; }
+            .slide-content {
+                display: flex !important;
+                page-break-after: always;
+                width: 100% !important;
+                transform: none !important;
+            }
             body { overflow: visible; }
         }
     </style>
@@ -222,7 +237,7 @@
             </div>
         </aside>
 
-        <main class="flex-1 px-10 py-6 overflow-y-auto no-scrollbar relative flex flex-col items-center justify-center">
+        <main id="slide-viewport" class="flex-1 min-h-0 min-w-0 px-6 py-4">
 
             <!-- 0 技术综述（仅本页 HTML/Tailwind，无全局样式改动） -->
             <div class="slide-content active" data-title="技术综述">
@@ -707,6 +722,7 @@
         const navList = document.getElementById('nav-list');
         const currentNum = document.getElementById('current-num');
         const totalNum = document.getElementById('total-num');
+        const viewport = document.getElementById('slide-viewport');
         let currentSlide = 0;
 
         totalNum.textContent = slides.length;
@@ -722,14 +738,43 @@
 
         const navBtns = navList.querySelectorAll('.nav-btn');
 
+        /** 按视口等比缩放当前页，保证整页落在屏幕内 */
+        function fitActiveSlide() {
+            const slide = document.querySelector('.slide-content.active');
+            if (!slide || !viewport) return;
+
+            slide.style.transform = 'none';
+
+            const style = getComputedStyle(viewport);
+            const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+            const padY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+            const availW = viewport.clientWidth - padX;
+            const availH = viewport.clientHeight - padY;
+            const slideW = slide.offsetWidth;
+            const slideH = slide.scrollHeight;
+
+            if (!slideW || !slideH || !availW || !availH) return;
+
+            const scale = Math.min(availW / slideW, availH / slideH, 1);
+            slide.style.transform = `scale(${scale})`;
+        }
+
+        function scheduleFit() {
+            requestAnimationFrame(() => requestAnimationFrame(fitActiveSlide));
+        }
+
         function goToSlide(index) {
             if (index < 0 || index >= slides.length) return;
-            slides.forEach(s => s.classList.remove('active'));
+            slides.forEach(s => {
+                s.classList.remove('active');
+                s.style.transform = 'none';
+            });
             navBtns.forEach(b => b.classList.remove('active'));
             slides[index].classList.add('active');
             navBtns[index].classList.add('active');
             currentSlide = index;
             currentNum.textContent = index + 1;
+            scheduleFit();
         }
 
         document.addEventListener('keydown', (e) => {
@@ -741,6 +786,20 @@
                 goToSlide((currentSlide - 1 + slides.length) % slides.length);
             } else if (e.key === 'Home') goToSlide(0);
             else if (e.key === 'End') goToSlide(slides.length - 1);
+        });
+
+        window.addEventListener('resize', scheduleFit);
+        window.addEventListener('load', scheduleFit);
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(scheduleFit);
+        }
+
+        if (window.ResizeObserver && viewport) {
+            new ResizeObserver(scheduleFit).observe(viewport);
+        }
+
+        document.querySelectorAll('.slide-content img').forEach(img => {
+            img.addEventListener('load', scheduleFit);
         });
 
         goToSlide(0);
