@@ -169,10 +169,29 @@
         }
 
         /* 仅高阶感知驱动页：工位占用示意 */
+        #slide-evolution .evolution-scene-row {
+            display: grid;
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            #slide-evolution .evolution-scene-row {
+                grid-template-columns: 1fr 1.4fr;
+            }
+        }
+
+        #slide-evolution .evolution-img-col {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
         #slide-evolution .evolution-scene-img {
             width: 100%;
-            max-width: 22rem;
-            max-height: min(14rem, 22vh);
+            max-height: min(20rem, 32vh);
             border-radius: 0.85rem;
             border: 1px solid rgba(59, 130, 246, 0.25);
             object-fit: contain;
@@ -581,34 +600,34 @@
 
             <!-- 6 感知驱动目标式 VLN -->
             <div class="slide-content" data-title="高阶感知驱动目标式 VLN" id="slide-evolution">
-                <h2 class="text-3xl font-bold mb-4 flex items-center gap-3">
+                <h2 class="text-3xl font-bold mb-3 flex items-center gap-3">
                     <span class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center material-symbols-outlined text-blue-400">auto_awesome</span>
                     后续演进：高阶感知驱动的目标式 VLN
                 </h2>
-                <p class="text-base text-slate-400 mb-5 leading-relaxed">在 Phase 1 目标式导航验证通过后，进一步升级——<strong class="text-slate-200">区域内精细决策不再完全依赖语言指令，而由空间感知与环境理解驱动</strong>。</p>
+                <p class="text-base text-slate-400 mb-4 leading-relaxed">在 Phase 1 目标式导航验证通过后，进一步升级——<strong class="text-slate-200">区域内精细决策不再完全依赖语言指令，而由空间感知与环境理解驱动</strong>。</p>
 
-                <div class="glass-card rounded-2xl p-5 mb-5 border border-blue-500/30">
-                    <p class="text-sm font-bold text-blue-400 uppercase tracking-wider mb-4">典型场景：高柜区工位动态选择</p>
-                    <div class="flex flex-col md:flex-row items-center gap-5">
-                        <div class="flex-1 text-base text-slate-400 space-y-3 leading-relaxed">
+                <div class="glass-card rounded-2xl p-5 mb-4 border border-blue-500/30">
+                    <p class="text-sm font-bold text-blue-400 uppercase tracking-wider mb-3">典型场景：高柜区工位动态选择</p>
+                    <div class="evolution-scene-row">
+                        <div class="min-w-0 text-base text-slate-400 space-y-2.5 leading-relaxed">
                             <p><strong class="text-slate-200">Step 1：</strong>语言指令"请到高柜区" → 规划运控导航至<strong>高柜区入口</strong>（业务区域预设点）</p>
                             <p><strong class="text-slate-200">Step 2：</strong>到达后，<strong class="text-cyan-400">不再等待"去几号窗口"的指令</strong></p>
                             <p><strong class="text-slate-200">Step 3：</strong>空间感知发现 1～5 号窗口均有客户排队 → <strong class="text-emerald-400">自主决策前往 6 号空闲窗口</strong></p>
-                            <p class="text-sm text-cyan-300 italic mt-2">"带客户去空闲的高柜窗口" — 属于此阶段能力</p>
+                            <p class="text-sm text-cyan-300 italic">"带客户去空闲的高柜窗口" — 属于此阶段能力</p>
                         </div>
-                        <div class="shrink-0 flex flex-col items-center gap-1.5">
+                        <div class="evolution-img-col">
                             <img src="./scene-gaogui-vlm-free6.png" alt="高柜区 1～5 号窗口排队、6 号窗口空闲示意" class="evolution-scene-img">
-                            <p class="text-[10px] text-slate-500 text-center leading-snug">1～5 号有人排队 · 6 号空闲 → VLM 自主选 6 号</p>
+                            <p class="text-xs text-slate-500 text-center leading-snug">1～5 号有人排队 · 6 号空闲 → VLM 自主选 6 号</p>
                         </div>
                     </div>
                 </div>
 
-                <div class="grid md:grid-cols-2 gap-5 mb-5">
+                <div class="grid md:grid-cols-2 gap-4">
                     <div class="glass-card rounded-2xl p-5">
                         <h3 class="text-base font-bold text-purple-400 mb-3 flex items-center gap-2">
-                            <span class="material-symbols-outlined">model_training</span> 关键技术：引入 VLM
+                            <span class="material-symbols-outlined">model_training</span> 引入 VLM 或其他感知方式
                         </h3>
-                        <p class="text-base text-slate-400 leading-relaxed">需引入<strong class="text-slate-200">视觉语言模型（VLM）</strong>，增强对网点环境的空间语义理解——工位占用状态、客户排队情况、窗口可见性等，实现从"听懂指令找目标"到"看懂环境做决策"的跃升。</p>
+                        <p class="text-base text-slate-400 leading-relaxed">引入<strong class="text-slate-200">视觉语言模型（VLM）/其他感知方式</strong>，增强对网点环境的空间语义理解——工位占用状态、客户排队情况、窗口可见性等，实现从"听懂指令找目标"到"看懂环境做决策"的跃升。</p>
                     </div>
                     <div class="glass-card rounded-2xl p-5">
                         <h3 class="text-base font-bold text-amber-400 mb-3 flex items-center gap-2">
@@ -621,10 +640,6 @@
                             <li>• <strong class="text-amber-300">需独立研发周期，尚处预研/规划阶段（联合北大/港大）</strong></li>
                         </ul>
                     </div>
-                </div>
-
-                <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-center">
-                    <p class="text-base text-slate-200">更高智能化的目标式 VLN — 指令驱动到达区域，<strong class="text-cyan-400">感知驱动选择目标</strong></p>
                 </div>
             </div>
 
