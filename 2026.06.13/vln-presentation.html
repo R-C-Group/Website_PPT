@@ -338,11 +338,11 @@
                 </div>
             </div>
 
-            <!-- 1 Demo 方案回顾 -->
-            <div class="slide-content" data-title="Demo 方案回顾" id="slide-demo">
+            <!-- 1 现有方案回顾 -->
+            <div class="slide-content" data-title="现有方案回顾" id="slide-demo">
                 <h2 class="text-3xl font-bold mb-2 flex items-center gap-3">
                     <span class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center material-symbols-outlined text-purple-400">account_balance</span>
-                    G100 Demo 方案回顾
+                    G100 现有方案回顾
                 </h2>
                 <p class="text-base text-slate-400 mb-3">模拟银行营业高峰期，"小智"作为 AI 大堂经理，完成<strong class="text-slate-300">迎宾 → 分流 → 导航 → 取号 → 协同</strong>全流程；本次升级聚焦其中<strong class="text-cyan-400">感知导航</strong>能力的空间智能化跃升。</p>
 
@@ -774,7 +774,7 @@
 
         const navBtns = navList.querySelectorAll('.nav-btn');
 
-        /** 按视口等比缩放当前页，保证整页落在屏幕内 */
+        /** 按视口等比缩放当前页：小屏缩小、大屏放大，整页始终落在可视区域内 */
         function fitActiveSlide() {
             const slide = document.querySelector('.slide-content.active');
             if (!slide || !viewport) return;
@@ -791,7 +791,7 @@
 
             if (!slideW || !slideH || !availW || !availH) return;
 
-            const scale = Math.min(availW / slideW, availH / slideH, 1);
+            const scale = Math.min(availW / slideW, availH / slideH);
             slide.style.transform = `scale(${scale})`;
         }
 
