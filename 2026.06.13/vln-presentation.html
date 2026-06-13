@@ -130,6 +130,18 @@
             aspect-ratio: 4/3;
         }
 
+        /* 仅作用于高柜区案例页，不影响其他页面 */
+        #slide-gaogui .gaogui-scene-img {
+            width: 100%;
+            object-fit: contain;
+            aspect-ratio: unset;
+            min-height: 16rem;
+            max-height: 20rem;
+            border-radius: 0.85rem;
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            background: rgba(15, 23, 42, 0.4);
+        }
+
         .scene-img {
             border-radius: 0.85rem;
             border: 1px solid rgba(59, 130, 246, 0.2);
@@ -169,7 +181,7 @@
             <span class="material-symbols-outlined text-cyan-400 text-2xl">explore</span>
             <div>
                 <h1 class="text-sm font-bold tracking-tight leading-snug">面向空间感知的超柜机器人目标导向导航（VLN）技术升级方案</h1>
-                <p class="text-[10px] text-cyan-400/80 font-bold uppercase tracking-widest">G100 · 感知与导航</p>
+                <p class="text-[10px] text-cyan-400/80 font-bold uppercase tracking-widest">G100 · 网点AI机器人</p>
             </div>
         </div>
         <div class="flex items-center gap-4 no-print shrink-0">
@@ -187,45 +199,34 @@
 
         <main class="flex-1 px-10 py-6 overflow-y-auto no-scrollbar relative flex flex-col items-center justify-center">
 
-            <!-- 0 技术综述 -->
+            <!-- 0 技术综述（仅本页 HTML/Tailwind，无全局样式改动） -->
             <div class="slide-content active" data-title="技术综述">
-                <span class="tag bg-blue-500/15 text-blue-400 border border-blue-500/30 mb-6">技术综述</span>
+                <div class="w-full max-w-3xl mx-auto text-center flex flex-col justify-center flex-1 py-4">
+                    <!-- <span class="tag bg-blue-500/15 text-blue-400 border border-blue-500/30 mb-8 mx-auto">技术综述</span> -->
 
-                <h2 class="text-4xl font-black leading-[1.25] mb-4 max-w-4xl">
-                    面向空间感知的超柜机器人<br>目标导向导航（VLN）技术升级方案
-                </h2>
-                <p class="text-2xl font-bold text-cyan-400 mb-10">
-                    从"预设点位导航"到"语义空间理解 + 目标驱动导航"
-                </p>
+                    <h1 class="text-[2rem] leading-[1.35] font-black text-slate-50 mb-5">
+                        面向空间感知的超柜机器人<br>目标导向导航（VLN）技术升级方案
+                    </h1>
 
-                <div class="glass-card rounded-2xl p-8 mb-8 max-w-4xl w-full">
-                    <div class="grid md:grid-cols-[1fr_auto_1fr_auto_1fr] gap-4 items-center text-center">
-                        <div>
-                            <p class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-2">现状</p>
-                            <p class="text-lg text-slate-300 leading-snug">预设点位导航<br><span class="text-base text-slate-500">高柜 1/2/3…</span></p>
-                        </div>
-                        <span class="text-2xl text-slate-600 hidden md:block">→</span>
-                        <div>
-                            <p class="text-sm font-bold text-cyan-400 uppercase tracking-wider mb-2">升级</p>
-                            <p class="text-lg text-slate-100 leading-snug">空间智能 + VLN<br><span class="text-base text-slate-400">感知与语义理解</span></p>
-                        </div>
-                        <span class="text-2xl text-slate-600 hidden md:block">→</span>
-                        <div>
-                            <p class="text-sm font-bold text-emerald-400 uppercase tracking-wider mb-2">目标</p>
-                            <p class="text-lg text-slate-100 leading-snug">真机验证<br><span class="text-base text-slate-400">目标导向导航</span></p>
-                        </div>
+                    <p class="text-xl text-cyan-400 font-semibold mb-10 leading-relaxed">
+                        从「预设点位导航」到「语义空间理解 + 目标驱动导航」
+                    </p>
+
+                    <p class="text-lg text-slate-400 leading-[1.8] mb-8 text-left">
+                        在 G100 大堂经理 Demo 基础上，引入<strong class="text-slate-200">视觉-语言-导航（VLN）</strong>，通过空间感知与语义理解提升智能化程度，在超柜机器人上验证<strong class="text-cyan-300">目标导向导航</strong>。
+                    </p>
+
+                    <div class="text-left space-y-2.5 mb-10 text-base text-slate-500">
+                        <p>· 现状：预设点位 / 固定地图语义（高柜 1/2/3…）</p>
+                        <p>· 升级：空间智能 + VLN，感知与语义驱动导航</p>
+                        <p>· 目标：真机验证目标导向导航（Phase 1）</p>
+                    </div>
+
+                    <div class="pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">
+                        <span>G100 · 网点AI机器人</span>
+                        <span>感知导航算法团队 · 2026.06</span>
                     </div>
                 </div>
-
-                <p class="text-lg text-slate-400 mb-6 max-w-3xl leading-relaxed">
-                    在 G100 Demo 基础上，引入<strong class="text-slate-200">视觉-语言-导航（VLN）</strong>，以空间感知与语义理解替代"点到点 + 人工定义语义"，提升导航智能化程度。
-                </p>
-
-                <p class="text-base text-slate-500 max-w-3xl">
-                    点位导航 → 语义区域导航 &nbsp;·&nbsp; 区域固定点 → 区域内子目标 &nbsp;·&nbsp; 规则驱动 → 感知+语义驱动
-                </p>
-
-                <p class="text-sm text-slate-600 mt-auto pt-8">关伟鹏 · 感知与导航 · 2026.06</p>
             </div>
 
             <!-- 1 Demo 方案回顾 -->
@@ -479,20 +480,20 @@
                 </div>
             </div>
 
-            <!-- 6 高柜区案例 -->
-            <div class="slide-content" data-title="高柜区案例">
+            <!-- 6 高柜区案例（仅 #slide-gaogui scoped 图片样式） -->
+            <div class="slide-content" data-title="高柜区案例" id="slide-gaogui">
                 <h2 class="text-3xl font-bold mb-4 flex items-center gap-3">
                     <span class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center material-symbols-outlined text-amber-400">desk</span>
                     典型案例：高柜区 6 工位
                 </h2>
 
                 <div class="grid md:grid-cols-5 gap-5 flex-1 items-stretch">
-                    <div class="md:col-span-2 flex flex-col justify-center">
-                        <img src="./scene-gaogui-6-vln.png" alt="高柜区6工位VLN导航示意" class="case-scene-img">
+                    <div class="md:col-span-3 flex flex-col justify-center">
+                        <img src="./scene-gaogui-6-vln.png" alt="高柜区6工位VLN导航示意" class="gaogui-scene-img">
                         <p class="text-sm text-slate-500 mt-2 text-center">高柜区 6 工位 · VLN 目标定位示意（6 号窗口）</p>
                     </div>
 
-                    <div class="md:col-span-3 flex flex-col justify-between gap-4">
+                    <div class="md:col-span-2 flex flex-col justify-between gap-4">
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <p class="text-sm text-red-400 font-bold mb-2">Before · 现状</p>
@@ -662,7 +663,7 @@
     </div>
 
     <footer class="h-9 bg-slate-950/80 border-t border-blue-900/30 flex items-center justify-between px-8 text-[10px] text-slate-500 font-bold uppercase tracking-widest shrink-0">
-        <div>G100 · VLN 空间智能技术升级 · 感知与导航</div>
+        <div>VLN · 空间感知技术升级 · 感知导航算法团队</div>
         <div class="no-print">© 2026</div>
     </footer>
 
