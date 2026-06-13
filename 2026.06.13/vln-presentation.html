@@ -690,7 +690,7 @@
             const title = slide.dataset.title || `第 ${i + 1} 页`;
             const btn = document.createElement('button');
             btn.className = 'nav-btn w-full flex items-center gap-2 p-2.5 rounded-xl text-xs text-slate-400 hover:bg-white/5';
-            btn.innerHTML = `<span class="text-[10px] font-mono text-slate-600 w-5">${String(i).padStart(2, '0')}</span><span>${title}</span>`;
+            btn.innerHTML = `<span class="text-[10px] font-mono text-slate-600 w-5">${String(i + 1).padStart(2, '0')}</span><span>${title}</span>`;
             btn.onclick = () => goToSlide(i);
             navList.appendChild(btn);
         });
