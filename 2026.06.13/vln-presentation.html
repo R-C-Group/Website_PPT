@@ -133,24 +133,35 @@
         }
 
         /* 仅业务区域页配图 */
+        #slide-zones .zones-layer-inner {
+            display: grid;
+            gap: 0.75rem;
+            align-items: stretch;
+        }
+
+        #slide-zones .zones-layer-inner.text-first {
+            grid-template-columns: 1fr 1.25fr;
+        }
+
+        #slide-zones .zones-layer-inner.img-first {
+            grid-template-columns: 1.25fr 1fr;
+        }
+
+        #slide-zones .zones-img-wrap {
+            width: 100%;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         #slide-zones .zones-img {
             width: 100%;
-            max-height: min(9rem, 14vh);
+            max-height: min(16rem, 26vh);
             border-radius: 0.75rem;
             border: 1px solid rgba(59, 130, 246, 0.2);
             object-fit: contain;
             background: rgba(15, 23, 42, 0.35);
-        }
-
-        #slide-zones .zones-img-wrap {
-            max-width: 12rem;
-            margin-left: auto;
-        }
-
-        @media (min-width: 768px) {
-            #slide-zones .zones-img-wrap {
-                max-width: 13rem;
-            }
         }
 
         #slide-zones .gaogui-case-col {
@@ -460,9 +471,9 @@
 
                 <div class="grid md:grid-cols-2 gap-3 mb-3">
                     <div class="glass-card rounded-xl p-3 border-l-4 border-blue-500">
-                        <div class="grid grid-cols-[1fr_minmax(0,13rem)] gap-3 items-center">
-                            <div class="min-w-0">
-                                <span class="tag bg-blue-500/15 text-blue-300 border border-blue-500/30 mb-1.5 inline-flex text-[0.65rem]">识别区域</span>
+                        <div class="zones-layer-inner text-first">
+                            <div class="min-w-0 flex flex-col justify-center">
+                                <span class="tag bg-blue-500/15 text-blue-300 border border-blue-500/30 mb-1.5 inline-flex text-[0.65rem] w-fit">识别区域</span>
                                 <p class="text-sm font-bold mb-1">场景语义区分（可保留区域预设）</p>
                                 <p class="text-xs text-slate-400 mb-2">对预建地图进行业务区域标注与语义分区：</p>
                                 <div class="flex flex-wrap gap-1">
@@ -480,11 +491,11 @@
                     </div>
 
                     <div class="glass-card rounded-xl p-3 border-l-4 border-cyan-500 border border-cyan-500/20">
-                        <div class="grid grid-cols-[minmax(0,13rem)_1fr] gap-3 items-center">
+                        <div class="zones-layer-inner img-first">
                             <div class="zones-img-wrap shrink-0">
                                 <img src="./scene-inzone-vln.png" alt="区域内目标式VLN示意" class="zones-img">
                             </div>
-                            <div class="min-w-0">
+                            <div class="min-w-0 flex flex-col justify-center">
                                 <span class="tag bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 mb-1.5 inline-flex text-[0.65rem]">区域内理解</span>
                                 <p class="text-sm font-bold mb-1">目标式 VLN（Phase 1 验证重点）</p>
                                 <p class="text-xs text-slate-400 mb-2">进入区域后，结合语言指令与视觉感知，动态理解并到达精确子目标：</p>
