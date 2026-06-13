@@ -123,13 +123,61 @@
             background: #fff;
         }
 
-        .branch-map-compact {
-            max-height: min(16rem, 24vh);
+        /* 仅 Demo 回顾页：网点地图（替换五区域卡片） */
+        #slide-demo .demo-branch-map {
             width: 100%;
-            max-width: 100%;
+            max-height: min(22rem, 34vh);
             margin: 0 auto;
             display: block;
             object-fit: contain;
+        }
+
+        #slide-demo .demo-panels {
+            display: grid;
+            gap: 0.75rem;
+            align-items: stretch;
+        }
+
+        @media (min-width: 768px) {
+            #slide-demo .demo-panels {
+                grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
+            }
+        }
+
+        #slide-demo .demo-panel-card {
+            padding: 0.875rem 1rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        #slide-demo .demo-brain-tags {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            gap: 0.375rem;
+            min-height: 0;
+        }
+
+        #slide-demo .demo-panel-footer {
+            margin-top: auto;
+            padding-top: 0.5rem;
+            border-top: 1px solid rgb(30 41 59);
+        }
+
+        #slide-demo .demo-nav-inner {
+            padding: 0.625rem 0.75rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 0;
+        }
+
+        #slide-demo .demo-nav-block {
+            padding: 0.625rem 0.5rem;
         }
 
         /* 仅业务区域页配图 */
@@ -241,7 +289,7 @@
         <div class="flex items-center gap-3">
             <span class="material-symbols-outlined text-cyan-400 text-2xl">explore</span>
             <div>
-                <h1 class="text-sm font-bold tracking-tight leading-snug">面向空间感知的超柜机器人目标导向导航（VLN）技术升级方案</h1>
+                <h1 class="text-sm font-bold tracking-tight leading-snug">面向空间感知的超柜机器人VLN升级方案</h1>
                 <p class="text-[10px] text-cyan-400/80 font-bold uppercase tracking-widest">G100 · 网点AI机器人</p>
             </div>
         </div>
@@ -291,25 +339,24 @@
             </div>
 
             <!-- 1 Demo 方案回顾 -->
-            <div class="slide-content" data-title="Demo 方案回顾">
+            <div class="slide-content" data-title="Demo 方案回顾" id="slide-demo">
                 <h2 class="text-3xl font-bold mb-2 flex items-center gap-3">
                     <span class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center material-symbols-outlined text-purple-400">account_balance</span>
                     G100 Demo 方案回顾
                 </h2>
-                <p class="text-base text-slate-400 mb-5">模拟银行营业高峰期，"小智"作为 AI 大堂经理，完成<strong class="text-slate-300">迎宾 → 分流 → 导航 → 取号 → 协同</strong>全流程；本次升级聚焦其中<strong class="text-cyan-400">感知导航</strong>能力的空间智能化跃升。</p>
+                <p class="text-base text-slate-400 mb-3">模拟银行营业高峰期，"小智"作为 AI 大堂经理，完成<strong class="text-slate-300">迎宾 → 分流 → 导航 → 取号 → 协同</strong>全流程；本次升级聚焦其中<strong class="text-cyan-400">感知导航</strong>能力的空间智能化跃升。</p>
 
-                <div class="grid md:grid-cols-5 gap-2 mb-5">
-                    <div class="glass-card rounded-xl p-3 text-center"><span class="material-symbols-outlined text-amber-400 text-2xl">waving_hand</span><p class="text-sm font-bold mt-1">迎宾区</p></div>
-                    <div class="glass-card rounded-xl p-3 text-center"><span class="material-symbols-outlined text-blue-400 text-2xl">weekend</span><p class="text-sm font-bold mt-1">休息等待区</p></div>
-                    <div class="glass-card rounded-xl p-3 text-center"><span class="material-symbols-outlined text-cyan-400 text-2xl">atm</span><p class="text-sm font-bold mt-1">自助设备区</p></div>
-                    <div class="glass-card rounded-xl p-3 text-center"><span class="material-symbols-outlined text-emerald-400 text-2xl">desk</span><p class="text-sm font-bold mt-1">高柜区</p></div>
-                    <div class="glass-card rounded-xl p-3 text-center"><span class="material-symbols-outlined text-purple-400 text-2xl">support_agent</span><p class="text-sm font-bold mt-1">低柜区</p></div>
+                <div class="flex justify-center mb-2">
+                    <div class="w-full max-w-5xl">
+                        <img src="./图片 1.png" alt="银行网点地图示意图" class="branch-map demo-branch-map">
+                        <p class="text-xs text-slate-500 text-center mt-1">银行网点地图示意图 · 五功能分区 + G100 引导动线</p>
+                    </div>
                 </div>
 
-                <div class="grid md:grid-cols-2 gap-5 flex-1">
-                    <div class="glass-card rounded-2xl p-5 flex flex-col">
-                        <p class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Demo 大脑 · 业务/交互智能</p>
-                        <div class="flex flex-wrap gap-2 mb-auto">
+                <div class="demo-panels">
+                    <div class="glass-card rounded-xl demo-panel-card">
+                        <p class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">Demo 大脑 · 业务/交互智能</p>
+                        <div class="demo-brain-tags">
                             <span class="tag bg-slate-800 text-slate-200 border border-slate-700">主动迎宾</span>
                             <span class="tag bg-slate-800 text-slate-200 border border-slate-700">业务意图识别</span>
                             <span class="tag bg-slate-800 text-slate-200 border border-slate-700">业务分流</span>
@@ -318,32 +365,32 @@
                             <span class="tag bg-slate-800 text-slate-200 border border-slate-700">本机业务办理</span>
                             <span class="tag bg-slate-800 text-slate-200 border border-slate-700">多轮对话 / 闲聊</span>
                         </div>
-                        <p class="text-sm text-amber-400/90 mt-4 pt-4 border-t border-slate-800">当前定位：<strong class="text-amber-300">业务/语言驱动智能体</strong>，空间感知与语义导航能力偏弱</p>
+                        <p class="text-sm text-amber-400/90 demo-panel-footer leading-snug">当前定位：<strong class="text-amber-300">业务/语言驱动智能体</strong>，空间感知与语义导航能力偏弱</p>
                     </div>
 
-                    <div class="glass-card rounded-2xl p-5 border border-blue-500/30 flex flex-col">
-                        <p class="text-sm font-bold text-blue-400 uppercase tracking-wider mb-3">感知导航 · 本次升级范围</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
+                    <div class="glass-card rounded-xl demo-panel-card border border-blue-500/30">
+                        <p class="text-sm font-bold text-blue-400 uppercase tracking-wider mb-2">感知导航 · 本次升级范围</p>
+                        <div class="flex flex-wrap gap-1.5 mb-2">
                             <span class="tag bg-blue-500/15 text-blue-200 border border-blue-500/30">主动迎宾服务</span>
                             <span class="tag bg-blue-500/15 text-blue-200 border border-blue-500/30">地图导航相关服务</span>
                         </div>
-                        <div class="rounded-xl bg-slate-900/60 p-4 flex-1">
-                            <p class="text-xs text-slate-500 uppercase tracking-wider mb-3 text-center font-bold">具身导航技术内部分层</p>
-                            <div class="flex items-stretch gap-3">
-                                <div class="flex-1 p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-center">
-                                    <span class="material-symbols-outlined text-cyan-400 text-2xl">visibility</span>
-                                    <p class="text-base font-bold text-cyan-300 mt-2">空间感知</p>
-                                    <p class="text-sm text-slate-400 mt-1">环境 / 自身 / 物体感知</p>
+                        <div class="rounded-lg bg-slate-900/60 demo-nav-inner">
+                            <p class="text-xs text-slate-500 uppercase tracking-wider mb-2 text-center font-bold">具身导航技术内部分层</p>
+                            <div class="flex items-stretch gap-2">
+                                <div class="flex-1 demo-nav-block rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-center">
+                                    <span class="material-symbols-outlined text-cyan-400 text-xl">visibility</span>
+                                    <p class="text-sm font-bold text-cyan-300 mt-1">空间感知</p>
+                                    <p class="text-xs text-slate-400 mt-0.5 leading-snug">环境 / 自身 / 物体感知</p>
                                 </div>
-                                <div class="flex items-center text-slate-500 text-xl font-light">+</div>
-                                <div class="flex-1 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-center">
-                                    <span class="material-symbols-outlined text-emerald-400 text-2xl">route</span>
-                                    <p class="text-base font-bold text-emerald-300 mt-2">规划运控</p>
-                                    <p class="text-sm text-slate-400 mt-1">路径规划 / 运动控制</p>
+                                <div class="flex items-center text-slate-500 text-lg font-light">+</div>
+                                <div class="flex-1 demo-nav-block rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-center">
+                                    <span class="material-symbols-outlined text-emerald-400 text-xl">route</span>
+                                    <p class="text-sm font-bold text-emerald-300 mt-1">规划运控</p>
+                                    <p class="text-xs text-slate-400 mt-0.5 leading-snug">路径规划 / 运动控制</p>
                                 </div>
                             </div>
                         </div>
-                        <p class="text-sm text-amber-400/90 mt-4 pt-4 border-t border-slate-800">导航 = SLAM + 预设点位 + 规划运控，<strong>缺乏区域内语义理解</strong></p>
+                        <p class="text-sm text-amber-400/90 demo-panel-footer leading-snug">导航 = SLAM + 预设点位 + 规划运控，<strong>缺乏区域内语义理解</strong></p>
                     </div>
                 </div>
             </div>
@@ -354,13 +401,6 @@
                     <span class="w-10 h-10 rounded-xl bg-red-500/20 flex items-center justify-center material-symbols-outlined text-red-400">warning</span>
                     当前能力边界与痛点
                 </h2>
-
-                <div class="flex justify-center mb-5">
-                    <div class="w-full max-w-3xl">
-                        <img src="./图片 1.png" alt="银行网点地图示意图" class="branch-map branch-map-compact">
-                        <p class="text-xs text-slate-500 text-center mt-2">银行网点地图示意图 · 五功能分区 + G100 引导动线</p>
-                    </div>
-                </div>
 
                 <div class="grid md:grid-cols-2 gap-5 flex-1">
                     <div class="glass-card rounded-2xl p-5">
