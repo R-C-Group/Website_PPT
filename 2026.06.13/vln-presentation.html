@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VLN 空间智能 · G100 技术验证方案</title>
+    <title>面向空间感知的超柜机器人 VLN 技术升级方案</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0"
         rel="stylesheet">
@@ -14,9 +14,6 @@
         :root {
             --brand-blue: #3b82f6;
             --brand-cyan: #06b6d4;
-            --brand-emerald: #10b981;
-            --brand-amber: #f59e0b;
-            --brand-purple: #a855f7;
             --bg-dark: #020617;
             --surface-dark: rgba(15, 23, 42, 0.85);
         }
@@ -41,33 +38,23 @@
             background: var(--surface-dark);
             backdrop-filter: blur(16px);
             border: 1px solid rgba(59, 130, 246, 0.2);
-            transition: border-color 0.3s, box-shadow 0.3s;
-        }
-
-        .glass-card:hover {
-            border-color: rgba(59, 130, 246, 0.45);
         }
 
         .slide-content {
             display: none;
             width: 100%;
-            max-width: 56rem;
+            max-width: 58rem;
             animation: slideIn 0.45s ease-out forwards;
         }
 
-        .slide-content.active {
-            display: block;
-        }
+        .slide-content.active { display: block; }
 
         @keyframes slideIn {
             from { opacity: 0; transform: translateX(24px); }
             to { opacity: 1; transform: translateX(0); }
         }
 
-        .nav-btn {
-            transition: all 0.25s;
-            text-align: left;
-        }
+        .nav-btn { transition: all 0.25s; text-align: left; }
 
         .nav-btn.active {
             background: rgba(59, 130, 246, 0.15);
@@ -78,26 +65,19 @@
         .tag {
             display: inline-flex;
             align-items: center;
-            gap: 0.35rem;
             padding: 0.25rem 0.75rem;
             border-radius: 9999px;
             font-size: 0.65rem;
             font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
+            letter-spacing: 0.06em;
         }
 
-        .flow-arrow {
-            color: rgba(59, 130, 246, 0.5);
-            font-size: 1.25rem;
-            flex-shrink: 0;
-        }
+        .flow-arrow { color: rgba(59, 130, 246, 0.5); font-size: 1.1rem; flex-shrink: 0; }
 
         .zone-box {
             border: 2px dashed rgba(148, 163, 184, 0.4);
             border-radius: 1rem;
-            padding: 1rem;
-            position: relative;
+            padding: 0.75rem;
         }
 
         .zone-box.highlight {
@@ -106,35 +86,39 @@
         }
 
         .counter-slot {
-            width: 2.5rem;
-            height: 2.5rem;
-            border-radius: 0.5rem;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 0.4rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             font-weight: 700;
             border: 1px solid rgba(148, 163, 184, 0.3);
             background: rgba(15, 23, 42, 0.8);
         }
 
         .counter-slot.occupied { background: rgba(239, 68, 68, 0.2); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
-        .counter-slot.target { background: rgba(16, 185, 129, 0.25); border-color: rgba(16, 185, 129, 0.6); color: #6ee7b7; box-shadow: 0 0 12px rgba(16, 185, 129, 0.3); }
-        .counter-slot.vln-pick { background: rgba(59, 130, 246, 0.25); border-color: rgba(59, 130, 246, 0.6); color: #93c5fd; }
+        .counter-slot.vln-pick { background: rgba(59, 130, 246, 0.25); border-color: rgba(59, 130, 246, 0.6); color: #93c5fd; box-shadow: 0 0 10px rgba(59, 130, 246, 0.3); }
 
-        .timeline-dot {
-            width: 0.75rem;
-            height: 0.75rem;
-            border-radius: 50%;
-            flex-shrink: 0;
+        .branch-map {
+            border-radius: 1rem;
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            object-fit: contain;
+            background: #fff;
+        }
+
+        .nav-split-arrow {
+            width: 2px;
+            height: 1.5rem;
+            background: linear-gradient(to bottom, rgba(59,130,246,0.5), transparent);
+            margin: 0 auto;
         }
 
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-        .slide-counter {
-            font-variant-numeric: tabular-nums;
-        }
 
         @media print {
             aside, header, .no-print { display: none !important; }
@@ -151,558 +135,477 @@
         <div class="flex items-center gap-4">
             <span class="material-symbols-outlined text-cyan-400 text-3xl">explore</span>
             <div>
-                <h1 class="text-lg font-bold tracking-tight">VLN 空间智能技术验证方案</h1>
-                <p class="text-[10px] text-cyan-400/80 font-bold uppercase tracking-widest">G100 超柜机器人 · 目标式导航</p>
+                <h1 class="text-base font-bold tracking-tight leading-snug">面向空间感知的超柜机器人目标导向导航（VLN）技术升级方案</h1>
+                <p class="text-[10px] text-cyan-400/80 font-bold uppercase tracking-widest">G100 · 感知与导航</p>
             </div>
         </div>
-        <div class="flex items-center gap-6 no-print">
-            <span class="slide-counter text-xs text-slate-500 font-mono"><span id="current-num">1</span> / <span id="total-num">12</span></span>
+        <div class="flex items-center gap-6 no-print shrink-0">
+            <span class="text-xs text-slate-500 font-mono"><span id="current-num">1</span> / <span id="total-num">9</span></span>
             <div class="hidden md:flex items-center gap-2 text-[10px] text-slate-500">
                 <kbd class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">←</kbd>
                 <kbd class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">→</kbd>
-                <span>切换页面</span>
             </div>
         </div>
     </header>
 
     <div class="flex flex-1 overflow-hidden">
-        <aside class="w-72 border-r border-blue-900/30 bg-slate-950/30 flex flex-col shrink-0 no-print overflow-y-auto no-scrollbar">
-            <div class="p-5">
+        <aside class="w-64 border-r border-blue-900/30 bg-slate-950/30 flex flex-col shrink-0 no-print overflow-y-auto no-scrollbar">
+            <div class="p-4">
                 <p class="text-[10px] text-slate-500 font-bold uppercase tracking-[0.2em] mb-3">目录</p>
                 <nav class="space-y-0.5" id="nav-list"></nav>
             </div>
-            <div class="mt-auto p-5">
-                <div class="p-4 rounded-2xl bg-cyan-500/5 border border-cyan-500/20">
-                    <p class="text-[10px] font-bold text-cyan-400 uppercase mb-1">核心诉求</p>
-                    <p class="text-[11px] text-slate-400 leading-relaxed">在 G100 Demo 基础上，引入 VLN 目标式导航，验证空间语义感知能力，提升机器人"具身智能"水平。</p>
-                </div>
-            </div>
         </aside>
 
-        <main class="flex-1 p-10 md:p-14 overflow-y-auto no-scrollbar relative flex flex-col items-center">
+        <main class="flex-1 p-8 md:p-12 overflow-y-auto no-scrollbar relative flex flex-col items-center">
 
-            <!-- Slide 0: 封面 -->
-            <div class="slide-content active" data-title="封面">
-                <div class="mb-6">
-                    <span class="tag bg-blue-500/15 text-blue-400 border border-blue-500/30">技术验证立项汇报</span>
+            <!-- 0 技术综述 -->
+            <div class="slide-content active" data-title="技术综述">
+                <div class="mb-5">
+                    <span class="tag bg-blue-500/15 text-blue-400 border border-blue-500/30">技术综述</span>
                 </div>
-                <h2 class="text-5xl md:text-6xl font-black mb-6 leading-[1.15]">
-                    从"导航到点"<br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">到"理解目标、自主到达"</span>
+                <h2 class="text-3xl md:text-4xl font-black mb-4 leading-[1.2]">
+                    面向空间感知的超柜机器人目标导向导航（VLN）<br>技术升级方案
                 </h2>
-                <p class="text-lg text-slate-400 mb-10 leading-relaxed max-w-2xl">
-                    在 G100 大堂经理 Demo 方案基础上，引入<strong class="text-slate-200 font-medium">视觉语言导航（VLN）</strong>与<strong class="text-slate-200 font-medium">空间智能</strong>，实现目标导向的语义导航能力验证。
+                <p class="text-xl md:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 font-bold mb-8">
+                    从"预设点位导航"到"语义空间理解 + 目标驱动导航"
+                </p>
+                <p class="text-base text-slate-400 mb-8 leading-relaxed max-w-3xl">
+                    在 G100 大堂经理 Demo 方案基础上，引入视觉语言导航（VLN），以<strong class="text-slate-200 font-medium">空间语义感知</strong>升级现有导航能力，在真机上验证目标导向导航的可行性。
                 </p>
                 <div class="grid md:grid-cols-3 gap-4">
                     <div class="glass-card rounded-2xl p-5">
                         <span class="material-symbols-outlined text-blue-400 mb-2">smart_toy</span>
-                        <p class="text-xs text-slate-500 uppercase tracking-wider mb-1">平台</p>
-                        <p class="font-bold">G100 超柜机器人</p>
+                        <p class="text-xs text-slate-500 uppercase mb-1">平台</p>
+                        <p class="font-bold text-sm">G100 超柜机器人</p>
                     </div>
                     <div class="glass-card rounded-2xl p-5">
                         <span class="material-symbols-outlined text-cyan-400 mb-2">route</span>
-                        <p class="text-xs text-slate-500 uppercase tracking-wider mb-1">技术方向</p>
-                        <p class="font-bold">目标式 VLN 导航</p>
+                        <p class="text-xs text-slate-500 uppercase mb-1">核心升级</p>
+                        <p class="font-bold text-sm">目标式 VLN 导航</p>
                     </div>
                     <div class="glass-card rounded-2xl p-5">
                         <span class="material-symbols-outlined text-emerald-400 mb-2">science</span>
-                        <p class="text-xs text-slate-500 uppercase tracking-wider mb-1">阶段</p>
-                        <p class="font-bold">真机技术验证</p>
+                        <p class="text-xs text-slate-500 uppercase mb-1">当前阶段</p>
+                        <p class="font-bold text-sm">真机技术验证</p>
                     </div>
                 </div>
-                <p class="mt-10 text-sm text-slate-500">汇报人：关伟鹏 · 感知与导航 · 2026</p>
+                <p class="mt-8 text-sm text-slate-500">汇报人：关伟鹏 · 感知与导航 · 2026.06</p>
             </div>
 
-            <!-- Slide 1: 汇报目标 -->
-            <div class="slide-content" data-title="汇报目标">
-                <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center material-symbols-outlined text-blue-400 text-xl">flag</span>
-                    本次汇报目标
-                </h2>
-                <div class="space-y-5">
-                    <div class="glass-card rounded-2xl p-6 flex gap-5 items-start border-l-4 border-blue-500">
-                        <span class="text-2xl font-black text-blue-500/40">01</span>
-                        <div>
-                            <h3 class="font-bold text-lg mb-2">说明"为什么要做"</h3>
-                            <p class="text-sm text-slate-400 leading-relaxed">G100 Demo 方案已覆盖业务分流与区域导航，但<strong class="text-slate-300">空间感知与语义理解</strong>仍停留在预设点位层面，难以体现"具身智能"。</p>
-                        </div>
-                    </div>
-                    <div class="glass-card rounded-2xl p-6 flex gap-5 items-start border-l-4 border-cyan-500">
-                        <span class="text-2xl font-black text-cyan-500/40">02</span>
-                        <div>
-                            <h3 class="font-bold text-lg mb-2">提出"做什么"</h3>
-                            <p class="text-sm text-slate-400 leading-relaxed">引入 <strong class="text-slate-300">VLN 目标式导航</strong>：机器人根据自然语言描述的<strong class="text-slate-300">语义目标</strong>（物体、人物、区域特征），自主搜索并导航到达，而非仅依赖固定坐标点。</p>
-                        </div>
-                    </div>
-                    <div class="glass-card rounded-2xl p-6 flex gap-5 items-start border-l-4 border-emerald-500">
-                        <span class="text-2xl font-black text-emerald-500/40">03</span>
-                        <div>
-                            <h3 class="font-bold text-lg mb-2">明确"怎么验证"</h3>
-                            <p class="text-sm text-slate-400 leading-relaxed">在现有 G100 真机与 Demo 网点环境上，分阶段开展技术验证——<strong class="text-emerald-400">第一阶段聚焦目标式导航</strong>，具备真机部署条件。</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Slide 2: Demo 方案回顾 -->
+            <!-- 1 Demo 方案回顾（含汇报目标） -->
             <div class="slide-content" data-title="Demo 方案回顾">
-                <h2 class="text-3xl font-bold mb-3 flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center material-symbols-outlined text-purple-400 text-xl">account_balance</span>
+                <h2 class="text-2xl font-bold mb-2 flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-purple-500/20 flex items-center justify-center material-symbols-outlined text-purple-400">account_balance</span>
                     G100 Demo 方案回顾
                 </h2>
-                <p class="text-sm text-slate-400 mb-8">模拟银行营业高峰期，"小智"作为 AI 大堂经理完成迎宾 → 分流 → 导航 → 取号 → 协同全流程。</p>
-                <div class="grid md:grid-cols-5 gap-3 mb-8">
-                    <div class="glass-card rounded-xl p-4 text-center">
-                        <span class="material-symbols-outlined text-amber-400 text-2xl mb-2">waving_hand</span>
-                        <p class="text-xs font-bold">迎宾区</p>
-                    </div>
-                    <div class="glass-card rounded-xl p-4 text-center">
-                        <span class="material-symbols-outlined text-blue-400 text-2xl mb-2">weekend</span>
-                        <p class="text-xs font-bold">休息等待区</p>
-                    </div>
-                    <div class="glass-card rounded-xl p-4 text-center">
-                        <span class="material-symbols-outlined text-cyan-400 text-2xl mb-2">atm</span>
-                        <p class="text-xs font-bold">自助设备区</p>
-                    </div>
-                    <div class="glass-card rounded-xl p-4 text-center">
-                        <span class="material-symbols-outlined text-emerald-400 text-2xl mb-2">desk</span>
-                        <p class="text-xs font-bold">高柜区</p>
-                    </div>
-                    <div class="glass-card rounded-xl p-4 text-center">
-                        <span class="material-symbols-outlined text-purple-400 text-2xl mb-2">support_agent</span>
-                        <p class="text-xs font-bold">低柜区</p>
+                <p class="text-sm text-slate-400 mb-5">模拟银行营业高峰期，"小智"作为 AI 大堂经理完成迎宾 → 分流 → 导航 → 取号 → 协同全流程。</p>
+
+                <!-- 汇报目标融入 -->
+                <div class="glass-card rounded-xl p-4 mb-5 border-l-4 border-cyan-500">
+                    <p class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-2">本次升级诉求</p>
+                    <div class="grid md:grid-cols-3 gap-3 text-xs text-slate-400">
+                        <p><strong class="text-slate-300">为什么：</strong>Demo 已覆盖业务分流，但空间感知仍停留在预设点位，难以体现"具身智能"。</p>
+                        <p><strong class="text-slate-300">做什么：</strong>引入 VLN 目标式导航，让机器人理解语义目标并自主到达。</p>
+                        <p><strong class="text-slate-300">怎么验：</strong>在 G100 真机与 Demo 网点环境上分阶段验证，Phase 1 聚焦目标式导航。</p>
                     </div>
                 </div>
-                <div class="glass-card rounded-2xl p-6">
-                    <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Demo 已覆盖的核心能力</p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="tag bg-slate-800 text-slate-300 border border-slate-700">主动迎宾</span>
-                        <span class="tag bg-slate-800 text-slate-300 border border-slate-700">业务意图识别</span>
-                        <span class="tag bg-slate-800 text-slate-300 border border-slate-700">智能分流</span>
-                        <span class="tag bg-slate-800 text-slate-300 border border-slate-700">多区域导航带路</span>
-                        <span class="tag bg-slate-800 text-slate-300 border border-slate-700">自动取号</span>
-                        <span class="tag bg-slate-800 text-slate-300 border border-slate-700">人工协同</span>
-                        <span class="tag bg-slate-800 text-slate-300 border border-slate-700">本机业务办理</span>
+
+                <div class="grid md:grid-cols-5 gap-2 mb-5">
+                    <div class="glass-card rounded-lg p-3 text-center"><span class="material-symbols-outlined text-amber-400 text-xl">waving_hand</span><p class="text-[11px] font-bold mt-1">迎宾区</p></div>
+                    <div class="glass-card rounded-lg p-3 text-center"><span class="material-symbols-outlined text-blue-400 text-xl">weekend</span><p class="text-[11px] font-bold mt-1">休息等待区</p></div>
+                    <div class="glass-card rounded-lg p-3 text-center"><span class="material-symbols-outlined text-cyan-400 text-xl">atm</span><p class="text-[11px] font-bold mt-1">自助设备区</p></div>
+                    <div class="glass-card rounded-lg p-3 text-center"><span class="material-symbols-outlined text-emerald-400 text-xl">desk</span><p class="text-[11px] font-bold mt-1">高柜区</p></div>
+                    <div class="glass-card rounded-lg p-3 text-center"><span class="material-symbols-outlined text-purple-400 text-xl">support_agent</span><p class="text-[11px] font-bold mt-1">低柜区</p></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <!-- 大脑侧能力 -->
+                    <div class="glass-card rounded-xl p-4">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Demo 大脑能力（业务智能）</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="tag bg-slate-800 text-slate-300 border border-slate-700">业务意图识别</span>
+                            <span class="tag bg-slate-800 text-slate-300 border border-slate-700">智能分流</span>
+                            <span class="tag bg-slate-800 text-slate-300 border border-slate-700">自动取号</span>
+                            <span class="tag bg-slate-800 text-slate-300 border border-slate-700">人工协同</span>
+                            <span class="tag bg-slate-800 text-slate-300 border border-slate-700">本机业务办理</span>
+                            <span class="tag bg-slate-800 text-slate-300 border border-slate-700">多轮对话</span>
+                        </div>
                     </div>
-                    <p class="mt-5 text-sm text-amber-400/90 flex items-start gap-2">
-                        <span class="material-symbols-outlined text-base shrink-0">info</span>
-                        <span>导航能力目前依赖<strong>预建地图 + 预设点位</strong>，感知侧主要服务于<strong>主动迎宾</strong>，尚未体现深度空间语义理解。</span>
-                    </p>
+                    <!-- 感知运动侧 - 导航相关 -->
+                    <div class="glass-card rounded-xl p-4 border border-blue-500/30">
+                        <p class="text-xs font-bold text-blue-400 uppercase tracking-wider mb-3">感知运动 · 导航相关服务（本次升级范围）</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="tag bg-blue-500/15 text-blue-300 border border-blue-500/30">主动迎宾服务</span>
+                            <span class="tag bg-blue-500/15 text-blue-300 border border-blue-500/30">地图导航相关服务</span>
+                        </div>
+                        <!-- 导航内部分层 -->
+                        <div class="rounded-lg bg-slate-900/60 p-3">
+                            <p class="text-[10px] text-slate-500 uppercase tracking-wider mb-2 text-center">导航能力内部分层</p>
+                            <div class="flex items-stretch gap-2">
+                                <div class="flex-1 p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-center">
+                                    <span class="material-symbols-outlined text-cyan-400 text-lg">visibility</span>
+                                    <p class="text-xs font-bold text-cyan-300 mt-1">空间感知</p>
+                                    <p class="text-[10px] text-slate-500 mt-0.5">行人检测、区域定位、视觉感知</p>
+                                </div>
+                                <div class="flex items-center text-slate-600 text-lg">+</div>
+                                <div class="flex-1 p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-center">
+                                    <span class="material-symbols-outlined text-emerald-400 text-lg">route</span>
+                                    <p class="text-xs font-bold text-emerald-300 mt-1">规划运控</p>
+                                    <p class="text-[10px] text-slate-500 mt-0.5">SLAM 地图、路径规划、底盘控制</p>
+                                </div>
+                            </div>
+                            <p class="text-[10px] text-amber-400/90 mt-2 text-center">当前：感知侧主要服务迎宾；导航 = 预设点位 + 规划运控，语义理解不足</p>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Slide 3: 痛点 -->
+            <!-- 2 能力边界与痛点 -->
             <div class="slide-content" data-title="能力边界与痛点">
-                <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-xl bg-red-500/20 flex items-center justify-center material-symbols-outlined text-red-400 text-xl">warning</span>
+                <h2 class="text-2xl font-bold mb-5 flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-red-500/20 flex items-center justify-center material-symbols-outlined text-red-400">warning</span>
                     当前能力边界与痛点
                 </h2>
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="glass-card rounded-2xl p-6">
-                        <h3 class="font-bold text-red-400 mb-4 flex items-center gap-2">
-                            <span class="material-symbols-outlined">pin_drop</span> 现有方案
-                        </h3>
-                        <ul class="space-y-3 text-sm text-slate-400">
-                            <li class="flex gap-2"><span class="text-red-400">•</span>预建 SLAM 地图，人工标注导航点位</li>
-                            <li class="flex gap-2"><span class="text-red-400">•</span>"高柜1、高柜2…高柜6" 各设独立坐标</li>
-                            <li class="flex gap-2"><span class="text-red-400">•</span>导航 = 路径规划到固定 (x, y, θ)</li>
-                            <li class="flex gap-2"><span class="text-red-400">•</span>环境变化（布局调整、人员流动）需重新标定</li>
-                        </ul>
-                        <p class="mt-4 text-xs text-slate-500 italic">说好听是"预建地图语义识别"，本质是固定位置点导航。</p>
-                    </div>
-                    <div class="glass-card rounded-2xl p-6 border border-cyan-500/30">
-                        <h3 class="font-bold text-cyan-400 mb-4 flex items-center gap-2">
-                            <span class="material-symbols-outlined">psychology</span> 业务期望
-                        </h3>
-                        <ul class="space-y-3 text-sm text-slate-400">
-                            <li class="flex gap-2"><span class="text-cyan-400">•</span>理解"到 ATM 前"，而非"到自助区点位 A"</li>
-                            <li class="flex gap-2"><span class="text-cyan-400">•</span>理解"到穿蓝衣服的男士旁边"</li>
-                            <li class="flex gap-2"><span class="text-cyan-400">•</span>到达高柜区后，动态选择空闲工位</li>
-                            <li class="flex gap-2"><span class="text-cyan-400">•</span>体现机器人"看得见、听得懂、走得对"</li>
-                        </ul>
-                        <p class="mt-4 text-xs text-cyan-400/80">→ 需要从"点位导航"升级为"目标导向的空间智能"。</p>
-                    </div>
-                </div>
-                <div class="mt-6 p-5 rounded-2xl bg-slate-900/80 border border-slate-800 text-center">
-                    <p class="text-lg font-medium text-slate-200">Demo 方案解决了"业务流程智能化"，<span class="text-cyan-400">尚未解决"空间行为智能化"</span></p>
-                </div>
-            </div>
-
-            <!-- Slide 4: 空间智能 -->
-            <div class="slide-content" data-title="空间智能升级">
-                <h2 class="text-3xl font-bold mb-3 flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center material-symbols-outlined text-cyan-400 text-xl">hub</span>
-                    升级方向：空间智能
-                </h2>
-                <p class="text-sm text-slate-400 mb-8">让机器人具备对物理空间的<strong class="text-slate-300">感知、理解、推理与行动</strong>能力——从"知道去哪"到"理解目标是什么、在哪、怎么去"。</p>
-                <div class="grid md:grid-cols-3 gap-5 mb-8">
-                    <div class="glass-card rounded-2xl p-5 text-center">
-                        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-blue-500/15 flex items-center justify-center">
-                            <span class="material-symbols-outlined text-blue-400 text-2xl">visibility</span>
-                        </div>
-                        <h3 class="font-bold mb-2">空间感知</h3>
-                        <p class="text-xs text-slate-400">视觉 + 激光等多模态，实时感知环境布局、物体与人物</p>
-                    </div>
-                    <div class="glass-card rounded-2xl p-5 text-center">
-                        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-purple-500/15 flex items-center justify-center">
-                            <span class="material-symbols-outlined text-purple-400 text-2xl">category</span>
-                        </div>
-                        <h3 class="font-bold mb-2">语义认知</h3>
-                        <p class="text-xs text-slate-400">识别"ATM""高柜窗口""等待客户"等业务语义实体</p>
-                    </div>
-                    <div class="glass-card rounded-2xl p-5 text-center">
-                        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-emerald-500/15 flex items-center justify-center">
-                            <span class="material-symbols-outlined text-emerald-400 text-2xl">near_me</span>
-                        </div>
-                        <h3 class="font-bold mb-2">目标导航</h3>
-                        <p class="text-xs text-slate-400">根据语义目标自主搜索、规划路径并到达</p>
-                    </div>
-                </div>
-                <div class="glass-card rounded-2xl p-6 flex items-center justify-center gap-4 flex-wrap text-sm">
-                    <span class="px-4 py-2 rounded-lg bg-slate-800">语言指令</span>
-                    <span class="flow-arrow">→</span>
-                    <span class="px-4 py-2 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30">语义理解</span>
-                    <span class="flow-arrow">→</span>
-                    <span class="px-4 py-2 rounded-lg bg-blue-500/20 text-blue-300 border border-blue-500/30">视觉 grounding</span>
-                    <span class="flow-arrow">→</span>
-                    <span class="px-4 py-2 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">目标定位</span>
-                    <span class="flow-arrow">→</span>
-                    <span class="px-4 py-2 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">自主导航</span>
-                </div>
-            </div>
-
-            <!-- Slide 5: VLN 定义 -->
-            <div class="slide-content" data-title="VLN 与目标式导航">
-                <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center material-symbols-outlined text-blue-400 text-xl">explore</span>
-                    VLN：目标式视觉语言导航
-                </h2>
-                <div class="glass-card rounded-2xl p-6 mb-6 border-l-4 border-blue-500">
-                    <p class="text-base leading-relaxed text-slate-300">
-                        <strong class="text-blue-400">视觉语言导航（Vision-and-Language Navigation, VLN）</strong>要求智能体根据给定的<strong>自然语言目标</strong>，在未知或半已知环境中<strong>搜索并导航</strong>到与目标匹配的物体或位置。
-                    </p>
-                </div>
                 <div class="grid md:grid-cols-2 gap-5">
-                    <div class="rounded-2xl p-5 bg-slate-900/60 border border-slate-800">
-                        <p class="text-xs text-slate-500 uppercase tracking-wider mb-3">传统点位导航</p>
-                        <div class="font-mono text-sm text-slate-400 mb-3">navigate_to(pose_id = "高柜3号点")</div>
-                        <ul class="text-xs text-slate-500 space-y-1">
-                            <li>✗ 无法理解自然语言</li>
-                            <li>✗ 无法应对目标移动（如客户走动）</li>
-                            <li>✗ 每增加一个工位需新增点位</li>
+                    <div class="space-y-4">
+                        <img src="./图片 1.png" alt="银行网点地图示意图" class="branch-map">
+                        <p class="text-[10px] text-slate-500 text-center">银行网点地图示意图 · 五功能分区 + G100 引导动线</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="glass-card rounded-xl p-4">
+                            <h3 class="font-bold text-red-400 text-sm mb-3 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-base">pin_drop</span> 现有导航方案
+                            </h3>
+                            <ul class="space-y-2 text-xs text-slate-400">
+                                <li>• 预建 SLAM 地图，人工标注各区域/工位导航点位</li>
+                                <li>• "高柜1～6" 各设独立坐标，导航 = 规划到固定 (x, y, θ)</li>
+                                <li>• 绿色虚线动线本质是<strong class="text-slate-300">点位到点位</strong>，非语义理解</li>
+                                <li>• 环境变化需重新标定，灵活性不足</li>
+                            </ul>
+                        </div>
+                        <div class="glass-card rounded-xl p-4 border border-cyan-500/30">
+                            <h3 class="font-bold text-cyan-400 text-sm mb-3 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-base">psychology</span> 升级期望
+                            </h3>
+                            <ul class="space-y-2 text-xs text-slate-400">
+                                <li>• 理解"到 ATM 前"，而非"到自助区某号点"</li>
+                                <li>• 理解"到穿蓝衣服的男士旁边"</li>
+                                <li>• 到达高柜区后，动态选择具体工位</li>
+                            </ul>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
+                            <p class="text-sm text-slate-200">Demo 解决了<strong>业务流程智能化</strong>，<span class="text-cyan-400">尚未解决空间行为智能化</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 空间智能 + VLN 合并 -->
+            <div class="slide-content" data-title="空间智能与 VLN">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-cyan-500/20 flex items-center justify-center material-symbols-outlined text-cyan-400">hub</span>
+                    升级方向：空间智能与目标式 VLN
+                </h2>
+                <p class="text-sm text-slate-400 mb-5">让机器人具备对物理空间的<strong class="text-slate-300">感知、理解、推理与行动</strong>能力——核心载体为<strong class="text-blue-400">视觉语言导航（VLN）</strong>：根据自然语言目标，搜索并导航至匹配物体或位置。</p>
+
+                <div class="grid md:grid-cols-3 gap-3 mb-5">
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <span class="material-symbols-outlined text-blue-400 text-2xl mb-2">visibility</span>
+                        <p class="text-xs font-bold mb-1">空间感知</p>
+                        <p class="text-[10px] text-slate-500">视觉 + 激光，感知布局、物体与人物</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <span class="material-symbols-outlined text-purple-400 text-2xl mb-2">category</span>
+                        <p class="text-xs font-bold mb-1">语义认知</p>
+                        <p class="text-[10px] text-slate-500">识别 ATM、高柜窗口、客户等业务实体</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <span class="material-symbols-outlined text-emerald-400 text-2xl mb-2">near_me</span>
+                        <p class="text-xs font-bold mb-1">目标导航</p>
+                        <p class="text-[10px] text-slate-500">语义目标 → 视觉 grounding → 自主到达</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="rounded-xl p-4 bg-slate-900/60 border border-slate-800">
+                        <p class="text-[10px] text-slate-500 uppercase tracking-wider mb-2">传统点位导航</p>
+                        <p class="font-mono text-xs text-slate-400 mb-2">navigate_to(pose_id = "高柜3号点")</p>
+                        <ul class="text-[10px] text-slate-500 space-y-1">
+                            <li>✗ 无法理解自然语言 &nbsp; ✗ 无法应对移动目标</li>
+                            <li>✗ 每增工位需新增点位</li>
                         </ul>
                     </div>
-                    <div class="rounded-2xl p-5 bg-blue-950/40 border border-blue-500/30">
-                        <p class="text-xs text-blue-400 uppercase tracking-wider mb-3">目标式 VLN 导航</p>
-                        <div class="font-mono text-sm text-cyan-300 mb-3">"小智，到 ATM 前"</div>
-                        <div class="font-mono text-sm text-cyan-300 mb-3">"到前面穿蓝衣服的男士旁边"</div>
-                        <ul class="text-xs text-slate-400 space-y-1">
-                            <li>✓ 理解目标语义</li>
-                            <li>✓ 视觉搜索匹配目标</li>
-                            <li>✓ 动态生成导航终点</li>
+                    <div class="rounded-xl p-4 bg-blue-950/40 border border-blue-500/30">
+                        <p class="text-[10px] text-blue-400 uppercase tracking-wider mb-2">目标式 VLN</p>
+                        <p class="font-mono text-xs text-cyan-300">"小智，到 ATM 前" / "到穿蓝衣服的男士旁边"</p>
+                        <ul class="text-[10px] text-slate-400 space-y-1 mt-2">
+                            <li>✓ 理解目标语义 &nbsp; ✓ 视觉搜索匹配 &nbsp; ✓ 动态生成终点</li>
                         </ul>
                     </div>
                 </div>
+
+                <div class="mt-4 glass-card rounded-xl p-3 flex items-center justify-center gap-2 flex-wrap text-xs">
+                    <span class="px-3 py-1.5 rounded-lg bg-slate-800">语言指令</span>
+                    <span class="flow-arrow">→</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30">语义理解</span>
+                    <span class="flow-arrow">→</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-blue-500/20 text-blue-300 border border-blue-500/30">视觉 Grounding</span>
+                    <span class="flow-arrow">→</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">目标定位</span>
+                    <span class="flow-arrow">→</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">规划运控到达</span>
+                </div>
             </div>
 
-            <!-- Slide 6: 场景一 ATM -->
-            <div class="slide-content" data-title="场景：到 ATM 前">
-                <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center material-symbols-outlined text-cyan-400 text-xl">atm</span>
-                    场景示例一："到 ATM 前"
+            <!-- 4 场景示例合并 -->
+            <div class="slide-content" data-title="场景示例">
+                <h2 class="text-2xl font-bold mb-5 flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-amber-500/20 flex items-center justify-center material-symbols-outlined text-amber-400">play_circle</span>
+                    场景示例：目标式 VLN 导航
                 </h2>
-                <div class="glass-card rounded-2xl p-6 mb-5">
-                    <div class="flex items-center gap-3 mb-4">
-                        <span class="material-symbols-outlined text-amber-400">record_voice_over</span>
-                        <p class="text-lg italic text-slate-200">"小智，带客户到 ATM 前办理存款。"</p>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <!-- 左：ATM -->
+                    <div class="glass-card rounded-xl p-4 border-t-4 border-cyan-500">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="material-symbols-outlined text-cyan-400">atm</span>
+                            <p class="text-sm font-bold">物体目标："到 ATM 前"</p>
+                        </div>
+                        <p class="text-xs italic text-slate-300 mb-3 pl-1 border-l-2 border-amber-500/50">"小智，带客户到 ATM 前办理存款。"</p>
+                        <div class="space-y-2 text-[11px]">
+                            <div class="p-2.5 rounded-lg bg-slate-800/80">
+                                <span class="text-slate-500">① 语义解析 → </span>
+                                <span class="text-slate-300">目标 = ATM，行为 = 导航至前方服务位</span>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-slate-800/80">
+                                <span class="text-slate-500">② 视觉 Grounding → </span>
+                                <span class="text-slate-300">识别视野内 ATM，估计空间位置</span>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25">
+                                <span class="text-emerald-400">③ 规划运控 → </span>
+                                <span class="text-slate-300">导航至 ATM 前停靠位</span>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-500 mt-3">粗点位负责到"自助设备区"，VLN 精确定位到具体 ATM。</p>
                     </div>
-                    <div class="flex flex-col md:flex-row items-stretch gap-3 text-sm">
-                        <div class="flex-1 p-4 rounded-xl bg-slate-800/80">
-                            <p class="text-xs text-slate-500 mb-1">Step 1 · 语义解析</p>
-                            <p class="text-slate-300">目标实体 = ATM（自助设备），行为 = 导航至其前方服务位</p>
+                    <!-- 右：指代 -->
+                    <div class="glass-card rounded-xl p-4 border-t-4 border-purple-500">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="material-symbols-outlined text-purple-400">person_pin_circle</span>
+                            <p class="text-sm font-bold">指代目标："到蓝衣男士旁边"</p>
                         </div>
-                        <span class="flow-arrow self-center hidden md:block">→</span>
-                        <div class="flex-1 p-4 rounded-xl bg-slate-800/80">
-                            <p class="text-xs text-slate-500 mb-1">Step 2 · 视觉 Grounding</p>
-                            <p class="text-slate-300">摄像头识别视野内 ATM 设备，估计其空间位置</p>
+                        <p class="text-xs italic text-slate-300 mb-3 pl-1 border-l-2 border-amber-500/50">"小智，到前面穿蓝色衣服的男士旁边，帮他取个号。"</p>
+                        <div class="space-y-2 text-[11px]">
+                            <div class="p-2.5 rounded-lg bg-slate-800/80">
+                                <span class="text-slate-500">① 语言理解 → </span>
+                                <span class="text-slate-300">"前面"+ "蓝衣服"+ "男士" → 目标人物</span>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-slate-800/80">
+                                <span class="text-slate-500">② 视觉匹配 → </span>
+                                <span class="text-slate-300">检测行人，筛选符合描述的目标</span>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25">
+                                <span class="text-emerald-400">③ 伴随导航 → </span>
+                                <span class="text-slate-300">到达目标身旁，完成取号服务</span>
+                            </div>
                         </div>
-                        <span class="flow-arrow self-center hidden md:block">→</span>
-                        <div class="flex-1 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
-                            <p class="text-xs text-emerald-400 mb-1">Step 3 · 自主到达</p>
-                            <p class="text-slate-300">规划路径，导航至 ATM 前合适停靠位置</p>
-                        </div>
+                        <p class="text-[10px] text-amber-400/80 mt-3">核心差异化：开放域语言指代，交互更自然。</p>
                     </div>
-                </div>
-                <p class="text-sm text-slate-400 flex items-start gap-2">
-                    <span class="material-symbols-outlined text-blue-400 text-base shrink-0">lightbulb</span>
-                    <span>粗粒度区域仍可保留"自助设备区"预设点位用于<strong>跨区域导航</strong>；进入区域后由 VLN 精确定位到具体 ATM，无需为每台设备单独标定。</span>
-                </p>
-            </div>
-
-            <!-- Slide 7: 场景二 指代 -->
-            <div class="slide-content" data-title="场景：指代导航">
-                <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center material-symbols-outlined text-purple-400 text-xl">person_pin_circle</span>
-                    场景示例二：指代性目标导航
-                </h2>
-                <div class="glass-card rounded-2xl p-6 mb-5 border border-purple-500/20">
-                    <div class="flex items-center gap-3 mb-5">
-                        <span class="material-symbols-outlined text-amber-400">record_voice_over</span>
-                        <p class="text-lg italic text-slate-200">"小智，到前面穿着蓝色衣服的那位男士旁边，帮他取个号。"</p>
-                    </div>
-                    <div class="grid md:grid-cols-3 gap-4 text-sm">
-                        <div class="p-4 rounded-xl bg-slate-800/60">
-                            <p class="font-bold text-purple-300 mb-2">语言理解</p>
-                            <p class="text-slate-400 text-xs">解析指代关系："前面" + "穿蓝衣服" + "男士" → 目标人物</p>
-                        </div>
-                        <div class="p-4 rounded-xl bg-slate-800/60">
-                            <p class="font-bold text-blue-300 mb-2">视觉匹配</p>
-                            <p class="text-slate-400 text-xs">在视野范围内检测行人，筛选符合颜色/性别/方位描述的目标</p>
-                        </div>
-                        <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                            <p class="font-bold text-emerald-300 mb-2">伴随导航</p>
-                            <p class="text-slate-400 text-xs">导航至目标人物身旁合适距离，完成取号服务</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-sm text-amber-200/90">
-                    <span class="material-symbols-outlined text-sm align-middle mr-1">star</span>
-                    这是 VLN 相比传统导航的<strong>核心差异化能力</strong>——支持<strong>开放域语言指代</strong>，大幅提升人机交互自然度与服务灵活性。
                 </div>
             </div>
 
-            <!-- Slide 8: 混合架构 -->
+            <!-- 5 混合架构 -->
             <div class="slide-content" data-title="混合导航架构">
-                <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center material-symbols-outlined text-emerald-400 text-xl">layers</span>
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-500/20 flex items-center justify-center material-symbols-outlined text-emerald-400">layers</span>
                     混合导航架构：粗粒度 + 细粒度
                 </h2>
-                <p class="text-sm text-slate-400 mb-6">并非完全抛弃预设点位，而是<strong class="text-slate-300">分层协作</strong>——地图点位负责"到区域"，VLN 负责"到目标"。</p>
-                <div class="space-y-4">
-                    <div class="flex items-center gap-4">
-                        <div class="w-28 shrink-0 text-right">
-                            <span class="tag bg-blue-500/15 text-blue-400 border border-blue-500/30">L1 区域级</span>
-                        </div>
-                        <div class="flex-1 glass-card rounded-xl p-4 flex items-center gap-3">
+                <p class="text-sm text-slate-400 mb-5">并非完全抛弃预设点位——<strong class="text-slate-300">地图点位负责"到区域"，VLN 负责"到目标"</strong>。</p>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <span class="tag bg-blue-500/15 text-blue-400 border border-blue-500/30 shrink-0 w-20 justify-center">L1 区域</span>
+                        <div class="flex-1 glass-card rounded-xl p-3 flex items-center gap-3">
                             <span class="material-symbols-outlined text-blue-400">map</span>
                             <div>
-                                <p class="font-bold text-sm">预建地图 + 区域点位</p>
-                                <p class="text-xs text-slate-400">迎宾区 / 休息区 / 自助区 / 高柜区 / 低柜区 — 5 个区域入口点</p>
+                                <p class="text-sm font-bold">预建地图 + 区域点位</p>
+                                <p class="text-[10px] text-slate-400">迎宾 / 休息 / 自助 / 高柜 / 低柜 — 5 个区域入口点（规划运控）</p>
                             </div>
                         </div>
                     </div>
-                    <div class="flex justify-center"><span class="material-symbols-outlined text-slate-600">arrow_downward</span></div>
-                    <div class="flex items-center gap-4">
-                        <div class="w-28 shrink-0 text-right">
-                            <span class="tag bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">L2 语义级</span>
-                        </div>
-                        <div class="flex-1 glass-card rounded-xl p-4 flex items-center gap-3 border border-cyan-500/30">
+                    <div class="flex justify-center"><span class="material-symbols-outlined text-slate-600 text-sm">arrow_downward</span></div>
+                    <div class="flex items-center gap-3">
+                        <span class="tag bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 shrink-0 w-20 justify-center">L2 语义</span>
+                        <div class="flex-1 glass-card rounded-xl p-3 flex items-center gap-3 border border-cyan-500/30">
                             <span class="material-symbols-outlined text-cyan-400">center_focus_strong</span>
                             <div>
-                                <p class="font-bold text-sm">VLN 目标式导航</p>
-                                <p class="text-xs text-slate-400">进入区域后，根据语言指令 + 视觉感知，动态确定精确目标位置</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex justify-center"><span class="material-symbols-outlined text-slate-600">arrow_downward</span></div>
-                    <div class="flex items-center gap-4">
-                        <div class="w-28 shrink-0 text-right">
-                            <span class="tag bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">L3 决策级</span>
-                        </div>
-                        <div class="flex-1 glass-card rounded-xl p-4 flex items-center gap-3 opacity-70">
-                            <span class="material-symbols-outlined text-emerald-400">auto_awesome</span>
-                            <div>
-                                <p class="font-bold text-sm">感知驱动自主决策 <span class="text-xs font-normal text-slate-500">（远期）</span></p>
-                                <p class="text-xs text-slate-400">无语言指令，纯感知判断（如：1-5 号窗口有人 → 自动去 6 号）</p>
+                                <p class="text-sm font-bold">VLN 目标式导航（Phase 1 验证）</p>
+                                <p class="text-[10px] text-slate-400">进入区域后，语言指令 + 视觉感知 → 动态确定精确目标（空间感知升级）</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Slide 9: 高柜案例 -->
+            <!-- 6 高柜案例 + 网点图 -->
             <div class="slide-content" data-title="高柜区案例">
-                <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center material-symbols-outlined text-amber-400 text-xl">desk</span>
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-amber-500/20 flex items-center justify-center material-symbols-outlined text-amber-400">desk</span>
                     典型案例：高柜区 6 工位
                 </h2>
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div>
-                        <p class="text-xs text-red-400/80 uppercase tracking-wider mb-3 font-bold">Before · 现状</p>
-                        <div class="zone-box mb-3">
-                            <p class="text-xs text-slate-500 mb-3 text-center">高柜区</p>
-                            <div class="flex justify-center gap-2 flex-wrap">
-                                <div class="counter-slot">1</div>
-                                <div class="counter-slot">2</div>
-                                <div class="counter-slot">3</div>
-                                <div class="counter-slot">4</div>
-                                <div class="counter-slot">5</div>
-                                <div class="counter-slot">6</div>
+                <div class="grid md:grid-cols-5 gap-4">
+                    <div class="md:col-span-2">
+                        <img src="./图片 1.png" alt="网点示意图-高柜区" class="branch-map">
+                        <p class="text-[10px] text-slate-500 mt-2 text-center">高柜区（黄色区域）含多个并列工位窗口</p>
+                    </div>
+                    <div class="md:col-span-3 space-y-3">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <p class="text-[10px] text-red-400/80 uppercase font-bold mb-2">Before · 现状</p>
+                                <div class="zone-box">
+                                    <div class="flex justify-center gap-1.5 flex-wrap">
+                                        <div class="counter-slot">1</div><div class="counter-slot">2</div><div class="counter-slot">3</div>
+                                        <div class="counter-slot">4</div><div class="counter-slot">5</div><div class="counter-slot">6</div>
+                                    </div>
+                                    <p class="text-[10px] text-slate-500 mt-2 text-center">6 个独立预设点位</p>
+                                </div>
                             </div>
-                            <p class="text-[10px] text-slate-500 mt-3 text-center">6 个独立预设点位，逐一标定维护</p>
-                        </div>
-                    </div>
-                    <div>
-                        <p class="text-xs text-emerald-400/80 uppercase tracking-wider mb-3 font-bold">After · VLN 方案</p>
-                        <div class="zone-box highlight mb-3">
-                            <p class="text-xs text-blue-400 mb-3 text-center font-bold">高柜区（1 个区域入口点）</p>
-                            <div class="flex justify-center gap-2 flex-wrap">
-                                <div class="counter-slot occupied">1</div>
-                                <div class="counter-slot occupied">2</div>
-                                <div class="counter-slot occupied">3</div>
-                                <div class="counter-slot occupied">4</div>
-                                <div class="counter-slot occupied">5</div>
-                                <div class="counter-slot vln-pick">6</div>
+                            <div>
+                                <p class="text-[10px] text-emerald-400/80 uppercase font-bold mb-2">After · VLN</p>
+                                <div class="zone-box highlight">
+                                    <p class="text-[10px] text-blue-400 text-center font-bold mb-1.5">1 个高柜区入口点</p>
+                                    <div class="flex justify-center gap-1.5 flex-wrap">
+                                        <div class="counter-slot occupied">1</div><div class="counter-slot occupied">2</div><div class="counter-slot occupied">3</div>
+                                        <div class="counter-slot occupied">4</div><div class="counter-slot occupied">5</div><div class="counter-slot vln-pick">6</div>
+                                    </div>
+                                    <p class="text-[10px] text-cyan-400/80 mt-2 text-center">到达区域后 VLN 精确定位工位</p>
+                                </div>
                             </div>
-                            <p class="text-[10px] text-cyan-400/80 mt-3 text-center">到达区域后，VLN 识别工位状态 + 响应当前指令</p>
                         </div>
-                    </div>
-                </div>
-                <div class="mt-5 glass-card rounded-xl p-4 text-sm">
-                    <p class="text-slate-300 mb-2"><strong>语音指令示例：</strong></p>
-                    <div class="flex flex-wrap gap-3 text-xs">
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-800 text-cyan-300">"请到高柜 3 号窗口"</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-800 text-cyan-300">"带客户去空闲的高柜窗口"</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-800/50 text-slate-500 line-through">"navigate_to(高柜3)" ← 不再需要</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Slide 10: 技术路线 -->
-            <div class="slide-content" data-title="技术演进路线">
-                <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center material-symbols-outlined text-blue-400 text-xl">timeline</span>
-                    三阶段技术演进
-                </h2>
-                <div class="space-y-6">
-                    <div class="flex gap-4">
-                        <div class="flex flex-col items-center">
-                            <div class="timeline-dot bg-emerald-500 ring-4 ring-emerald-500/20"></div>
-                            <div class="w-0.5 flex-1 bg-emerald-500/30 mt-2"></div>
-                        </div>
-                        <div class="flex-1 glass-card rounded-2xl p-5 border border-emerald-500/40 mb-2">
-                            <div class="flex items-center gap-3 mb-2">
-                                <span class="tag bg-emerald-500/20 text-emerald-400">Phase 1 · 当前验证</span>
-                                <span class="text-xs text-emerald-400 font-bold">★ 建议立项</span>
+                        <div class="glass-card rounded-xl p-3 text-xs">
+                            <p class="text-slate-300 mb-2 font-bold">语音指令示例</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 rounded bg-slate-800 text-cyan-300">"请到高柜 3 号窗口"</span>
+                                <span class="px-2 py-1 rounded bg-slate-800 text-cyan-300">"带客户去空闲的高柜窗口"</span>
                             </div>
-                            <h3 class="font-bold text-lg mb-2">目标式导航（Goal-Oriented VLN）</h3>
-                            <p class="text-sm text-slate-400">语言描述目标 → 视觉 grounding → 自主导航到达。支持物体目标（ATM）与人物指代。可在 G100 真机部署验证。</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-4">
-                        <div class="flex flex-col items-center">
-                            <div class="timeline-dot bg-blue-500/60"></div>
-                            <div class="w-0.5 flex-1 bg-slate-700 mt-2"></div>
-                        </div>
-                        <div class="flex-1 glass-card rounded-2xl p-5 opacity-90">
-                            <span class="tag bg-blue-500/15 text-blue-400 mb-2">Phase 2 · 中期</span>
-                            <h3 class="font-bold mb-2">区域级语义导航 + 工位动态选择</h3>
-                            <p class="text-sm text-slate-400">粗点位 + VLN 精细导航融合；高柜/低柜工位动态识别与语音调度。</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-4">
-                        <div class="flex flex-col items-center">
-                            <div class="timeline-dot bg-slate-600"></div>
-                        </div>
-                        <div class="flex-1 glass-card rounded-2xl p-5 opacity-75">
-                            <span class="tag bg-slate-700 text-slate-400 mb-2">Phase 3 · 远期</span>
-                            <h3 class="font-bold mb-2">需求式自主导航（Demand-Driven）</h3>
-                            <p class="text-sm text-slate-400">无语言指令，纯感知驱动决策——感知工位占用、客户状态，自主规划最优服务路径。技术尚处预研阶段。</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Slide 11: 验证方案 -->
-            <div class="slide-content" data-title="真机验证方案">
-                <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center material-symbols-outlined text-emerald-400 text-xl">precision_manufacturing</span>
-                    Phase 1 真机验证方案
+            <!-- 7 后续演进：感知驱动目标式 VLN -->
+            <div class="slide-content" data-title="感知驱动目标式 VLN">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-blue-500/20 flex items-center justify-center material-symbols-outlined text-blue-400">auto_awesome</span>
+                    后续演进：感知驱动的目标式 VLN
                 </h2>
-                <div class="grid md:grid-cols-2 gap-5 mb-6">
-                    <div class="glass-card rounded-2xl p-5">
-                        <h3 class="font-bold text-emerald-400 mb-3 flex items-center gap-2">
-                            <span class="material-symbols-outlined text-lg">checklist</span> 验证环境
-                        </h3>
-                        <ul class="text-sm text-slate-400 space-y-2">
-                            <li>• G100 真机 + 现有 Demo 网点布置</li>
-                            <li>• 五区域 SLAM 地图（已有）</li>
-                            <li>• 卓识摄像头视频流（Demo 已规划接入）</li>
-                            <li>• 底盘导航控制 API（已有）</li>
-                        </ul>
+                <p class="text-sm text-slate-400 mb-5">在 Phase 1 目标式导航验证通过后，进一步升级——<strong class="text-slate-300">区域内精细决策不再完全依赖语言指令，而由空间感知与环境理解驱动</strong>。</p>
+
+                <div class="glass-card rounded-xl p-5 mb-4 border border-blue-500/30">
+                    <p class="text-xs font-bold text-blue-400 uppercase tracking-wider mb-3">典型场景：高柜区工位动态选择</p>
+                    <div class="flex flex-col md:flex-row items-center gap-4">
+                        <div class="flex-1 text-xs text-slate-400 space-y-2">
+                            <p><strong class="text-slate-300">Step 1：</strong>语言指令"请到高柜区" → 规划运控导航至<strong>高柜区入口</strong>（L1 粗点位）</p>
+                            <p><strong class="text-slate-300">Step 2：</strong>到达后，<strong class="text-cyan-400">不再等待"去几号窗口"的指令</strong></p>
+                            <p><strong class="text-slate-300">Step 3：</strong>空间感知发现 1～5 号窗口均有客户排队 → <strong class="text-emerald-400">自主决策前往 6 号空闲窗口</strong></p>
+                        </div>
+                        <div class="flex gap-1.5 shrink-0">
+                            <div class="counter-slot occupied">1</div><div class="counter-slot occupied">2</div><div class="counter-slot occupied">3</div>
+                            <div class="counter-slot occupied">4</div><div class="counter-slot occupied">5</div><div class="counter-slot vln-pick">6</div>
+                        </div>
                     </div>
-                    <div class="glass-card rounded-2xl p-5">
-                        <h3 class="font-bold text-blue-400 mb-3 flex items-center gap-2">
-                            <span class="material-symbols-outlined text-lg">science</span> 验证用例
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="glass-card rounded-xl p-4">
+                        <h3 class="text-sm font-bold text-purple-400 mb-2 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-base">model_training</span> 关键技术：引入 VLM
                         </h3>
-                        <ul class="text-sm text-slate-400 space-y-2">
-                            <li>• 用例 A：导航至 ATM / 智能柜员机前</li>
-                            <li>• 用例 B：导航至指定高柜窗口（语言指定编号）</li>
-                            <li>• 用例 C：指代性导航（"穿 XX 衣服的客户旁边"）</li>
-                            <li>• 用例 D：跨区域 → 区域内 VLN 切换</li>
+                        <p class="text-xs text-slate-400 leading-relaxed">需引入<strong class="text-slate-300">视觉语言模型（VLM）</strong>，增强对网点环境的空间语义理解——工位占用状态、客户排队情况、窗口可见性等，实现从"听懂指令找目标"到"看懂环境做决策"的跃升。</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-4">
+                        <h3 class="text-sm font-bold text-amber-400 mb-2 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-base">schedule</span> 研发评估
+                        </h3>
+                        <ul class="text-xs text-slate-400 space-y-1.5">
+                            <li>• 依赖 Phase 1 目标式 VLN 真机验证成果</li>
+                            <li>• VLM 模型选型、微调与端侧部署</li>
+                            <li>• 空间状态感知 + 决策逻辑研发</li>
+                            <li>• <strong class="text-amber-300">预计需独立研发周期，尚处预研/规划阶段</strong></li>
                         </ul>
                     </div>
                 </div>
-                <div class="glass-card rounded-2xl p-5">
-                    <h3 class="font-bold mb-4 flex items-center gap-2">
-                        <span class="material-symbols-outlined text-amber-400">speed</span> 关键指标
-                    </h3>
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-                        <div class="p-3 rounded-xl bg-slate-800/60">
-                            <p class="text-2xl font-black text-cyan-400">≥85%</p>
-                            <p class="text-[10px] text-slate-500 mt-1">目标识别准确率</p>
-                        </div>
-                        <div class="p-3 rounded-xl bg-slate-800/60">
-                            <p class="text-2xl font-black text-blue-400">&lt;60s</p>
-                            <p class="text-[10px] text-slate-500 mt-1">区域内到达时延</p>
-                        </div>
-                        <div class="p-3 rounded-xl bg-slate-800/60">
-                            <p class="text-2xl font-black text-emerald-400">≥90%</p>
-                            <p class="text-[10px] text-slate-500 mt-1">导航成功率</p>
-                        </div>
-                        <div class="p-3 rounded-xl bg-slate-800/60">
-                            <p class="text-2xl font-black text-purple-400">3+</p>
-                            <p class="text-[10px] text-slate-500 mt-1">可演示场景数</p>
-                        </div>
-                    </div>
+
+                <div class="mt-4 p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-center">
+                    <p class="text-sm text-slate-300">这是<strong class="text-blue-400">更高智能化的目标式 VLN</strong>——指令驱动到达区域，<strong class="text-cyan-400">感知驱动选择目标</strong></p>
                 </div>
             </div>
 
-            <!-- Slide 11: 总结 -->
-            <div class="slide-content" data-title="总结与建议">
-                <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center material-symbols-outlined text-blue-400 text-xl">summarize</span>
-                    总结与建议
+            <!-- 8 需求式 VLN -->
+            <div class="slide-content" data-title="需求式 VLN">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-purple-500/20 flex items-center justify-center material-symbols-outlined text-purple-400">psychology_alt</span>
+                    更远期演进：需求式 VLN
                 </h2>
-                <div class="space-y-4 mb-8">
-                    <div class="flex gap-3 items-start">
-                        <span class="material-symbols-outlined text-emerald-400 shrink-0">check_circle</span>
-                        <p class="text-slate-300"><strong>G100 Demo</strong> 已验证业务智能，下一步需补齐<strong class="text-cyan-400">空间智能</strong>短板，提升"具身"能力感知度。</p>
+                <p class="text-sm text-slate-400 mb-5">导航目标不再由人工直接指定区域，而是<strong class="text-slate-300">从客户对话与业务意图中推理出"应该去哪里"</strong>——VLN 与业务知识库深度结合。</p>
+
+                <div class="grid md:grid-cols-2 gap-4 mb-4">
+                    <div class="rounded-xl p-4 bg-slate-900/60 border border-slate-800">
+                        <p class="text-[10px] text-slate-500 uppercase tracking-wider mb-2">目标式 VLN（Phase 1）</p>
+                        <p class="text-xs text-slate-400 mb-2">人明确告诉机器人<strong>去哪</strong></p>
+                        <p class="font-mono text-xs text-slate-500">"请到高柜区" / "到 ATM 前"</p>
+                        <p class="text-[10px] text-slate-600 mt-2">→ 目标已知，VLN 负责找到并到达</p>
                     </div>
-                    <div class="flex gap-3 items-start">
-                        <span class="material-symbols-outlined text-emerald-400 shrink-0">check_circle</span>
-                        <p class="text-slate-300"><strong>VLN 目标式导航</strong>是可行切入点，与现有地图导航互补，非替代——<strong>粗点位 + 语义精细导航</strong>分层架构。</p>
-                    </div>
-                    <div class="flex gap-3 items-start">
-                        <span class="material-symbols-outlined text-emerald-400 shrink-0">check_circle</span>
-                        <p class="text-slate-300">Phase 1 具备<strong>真机部署验证条件</strong>，可复用 Demo 环境与技术栈，增量投入可控。</p>
-                    </div>
-                    <div class="flex gap-3 items-start">
-                        <span class="material-symbols-outlined text-emerald-400 shrink-0">check_circle</span>
-                        <p class="text-slate-300">成功验证后，可显著增强 Demo 演示效果——从"机械带路"升级为<strong class="text-cyan-400">"理解指令、精准到达"</strong>。</p>
+                    <div class="rounded-xl p-4 bg-purple-950/40 border border-purple-500/30">
+                        <p class="text-[10px] text-purple-400 uppercase tracking-wider mb-2">需求式 VLN（远期）</p>
+                        <p class="text-xs text-slate-400 mb-2">人描述<strong>需求</strong>，机器人推理<strong>该去哪</strong></p>
+                        <p class="font-mono text-xs text-purple-300">"我要取 10 万现金" → 推理：需高柜区办理</p>
+                        <p class="text-[10px] text-purple-400/70 mt-2">→ 目标未知，需业务知识 + VLN 联合决策</p>
                     </div>
                 </div>
-                <div class="rounded-2xl p-6 bg-gradient-to-r from-blue-600/20 to-cyan-600/20 border border-blue-500/30 text-center">
-                    <p class="text-xl font-bold mb-2">建议：启动 VLN 目标式导航 Phase 1 真机验证</p>
-                    <p class="text-sm text-slate-400">在 G100 Demo 方案基础上增量迭代，以最小代价验证空间语义导航核心价值</p>
+
+                <div class="glass-card rounded-xl p-5 mb-4">
+                    <p class="text-xs font-bold text-amber-400 mb-3 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-base">forum</span> 场景示例
+                    </p>
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <span class="px-3 py-2 rounded-lg bg-slate-800 italic">"我想办大额取款"</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="px-3 py-2 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30">业务知识库：超 5 万 → 高柜</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="px-3 py-2 rounded-lg bg-blue-500/20 text-blue-300 border border-blue-500/30">VLN：导航至高柜区</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="px-3 py-2 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">感知：选择空闲窗口</span>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-3">
+                    <div class="glass-card rounded-xl p-3 text-center">
+                        <span class="material-symbols-outlined text-purple-400 mb-1">menu_book</span>
+                        <p class="text-xs font-bold">业务知识库</p>
+                        <p class="text-[10px] text-slate-500 mt-1">业务规则 → 目标区域推理</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-3 text-center">
+                        <span class="material-symbols-outlined text-cyan-400 mb-1">explore</span>
+                        <p class="text-xs font-bold">VLN 导航</p>
+                        <p class="text-[10px] text-slate-500 mt-1">推理结果 → 语义导航执行</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-3 text-center">
+                        <span class="material-symbols-outlined text-emerald-400 mb-1">groups</span>
+                        <p class="text-xs font-bold">Demo 大脑协同</p>
+                        <p class="text-[10px] text-slate-500 mt-1">与分流、取号、协同无缝衔接</p>
+                    </div>
+                </div>
+
+                <div class="mt-4 rounded-xl p-4 bg-gradient-to-r from-purple-600/15 to-blue-600/15 border border-purple-500/25 text-center">
+                    <p class="text-sm font-bold mb-1">需求式 VLN = 业务智能 + 空间智能的深度融合</p>
+                    <p class="text-xs text-slate-400">与 G100 Demo 大脑能力高度耦合，属于更长远的智能化目标，需业务、感知、导航联合攻关</p>
                 </div>
             </div>
 
         </main>
     </div>
 
-    <footer class="h-10 bg-slate-950/80 border-t border-blue-900/30 flex items-center justify-between px-8 text-[10px] text-slate-500 font-bold uppercase tracking-widest shrink-0">
-        <div>G100 · VLN 空间智能技术验证 · 感知与导航</div>
+    <footer class="h-9 bg-slate-950/80 border-t border-blue-900/30 flex items-center justify-between px-8 text-[10px] text-slate-500 font-bold uppercase tracking-widest shrink-0">
+        <div>G100 · VLN 空间智能技术升级 · 感知与导航</div>
         <div class="no-print">© 2026</div>
     </footer>
 
@@ -718,7 +621,7 @@
         slides.forEach((slide, i) => {
             const title = slide.dataset.title || `第 ${i + 1} 页`;
             const btn = document.createElement('button');
-            btn.className = 'nav-btn w-full flex items-center gap-2 p-3 rounded-xl text-sm text-slate-400 hover:bg-white/5';
+            btn.className = 'nav-btn w-full flex items-center gap-2 p-2.5 rounded-xl text-xs text-slate-400 hover:bg-white/5';
             btn.innerHTML = `<span class="text-[10px] font-mono text-slate-600 w-5">${String(i).padStart(2, '0')}</span><span>${title}</span>`;
             btn.onclick = () => goToSlide(i);
             navList.appendChild(btn);
@@ -743,11 +646,8 @@
             } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
                 e.preventDefault();
                 goToSlide((currentSlide - 1 + slides.length) % slides.length);
-            } else if (e.key === 'Home') {
-                goToSlide(0);
-            } else if (e.key === 'End') {
-                goToSlide(slides.length - 1);
-            }
+            } else if (e.key === 'Home') goToSlide(0);
+            else if (e.key === 'End') goToSlide(slides.length - 1);
         });
 
         goToSlide(0);
